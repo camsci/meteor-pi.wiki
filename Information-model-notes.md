@@ -34,6 +34,8 @@ Each camera exposes a time-dependent metadata block containing the following:
 * Camera type <camera ID>
 * Occlusion regions - list of:
   * List of x,y in pixel coordinates defining perimeter of visible region
+* Installation friendly name
+* Installation friendly link (i.e. a link to the school website etc)
 
 ## Arbitrary image stacks
 
