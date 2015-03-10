@@ -48,3 +48,6 @@ sudo npm install -g node-firebird
 sudo npm install -g express
 ````
 
+## Note - images
+
+It's easy to use the 'dd' command to pull an image from an SD card, but if you're anything like me and all your SD cards are at least 16Gb this gets a bit tedious as we're probably only using 3-4Gb of the space on them. Images can be shrunk, but it's a bit fiddly. There are some good instructions at http://softwarebakery.com/shrinking-images-on-linux (used for the truncate part, not sure about the loopback setup) and http://lnx.cx/docs/vdg/html/ch02s02.html (which I used to get gparted to talk to the file I'd dd'd from the card).
