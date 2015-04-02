@@ -28,3 +28,5 @@ isql-fb -user meteorpi -password meteorpi -input camera-schema.sql
 ````
 
 You should now have a database set up which can be used by the various language bindings (node.js and python).
+
+Update (2/4/2015) - there's now a script `rebuild.sh` which, when run with super-user permissions, will delete any existing file, recreate it and source the `camera-schema.sql` to create tables, triggers etc. Saves a bit of time when testing and you're having to repeat the above steps over and over again...
