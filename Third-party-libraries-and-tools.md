@@ -10,6 +10,11 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
    * [Node.js](https://nodejs.org/) (used to run some of the build tools, in particular those for the web UI)
    * Web Browser Javascript VM (the primary UI is browser based)
 
+## IDEs etc
+> These must be optional - it must always be possible to build the entire codebase from a basic linux-like command line (ideally also from OSX and Windows but Linux is the primary target).
+
+ * [PyCharm](https://www.jetbrains.com/pycharm/) - Excellent all-round IDE for Python, [Tom](https://github.com/tomoinn) is using the professional version, but the community edition (which is free in terms of cost) has most of the same functionality when it comes to the Python parts of the project. The professional version includes Javascript and database tooling missing from the community one, it's a paid license but there's the option for a license for non-commercial (i.e. you're not being paid) work on open source projects such as MeteorPi. The MeteorPi team can't use that (we're paid) but contributors could potentially do so. 
+
 ## Build tools
 > Necessary software to build the server and client components, including Python modules, web UI and image processing logic.
 
