@@ -2,10 +2,38 @@
 
 Add any tools, libraries, APIs etc we're using in MeteorPi here, along with license details. Partly to give credit, partly to ensure that we're not violating licenses, using commercial software where we should't be, that kind of thing.
 
+## Languages and runtimes
+> Not distributed, but required by server and client systems at either build or runtime.
+
+ * [Python 2.7](https://www.python.org/) - runs on the servers to provide the database and API server modules, used by the API client.
+ * Javascript
+   * [Node.js](https://nodejs.org/) (used to run some of the build tools, in particular those for the web UI)
+   * Web Browser Javascript VM (the primary UI is browser based)
+
 ## Build tools
+> Necessary software to build the server and client components, including Python modules, web UI and image processing logic.
 
+ * Standard Python tooling (included in Python platform)
+   * Setuptools
+   * Virtualenv
+ * [Yeoman](http://yeoman.io/) - Yeoman helps you to kickstart new projects, prescribing best practices and tools to help you stay productive.
+   * [Yeoman generator-ko](https://github.com/SteveSanderson/generator-ko) - Generator to help stub out projects based on Knockout.
+ * [Bower](http://bower.io/) - A package manager for the web.
+ * [Grunt](http://gruntjs.com/) - The JavaScript Task Runner.
+ * [Gulp](http://gulpjs.com/) - The streaming build system. (used to assemble optimised versions of our web applications, including CSS and JS minification, module separation etc).
+ * [Nose](https://nose.readthedocs.org/en/latest/) - Unit testing for Python.
+ * [Karma](http://karma-runner.github.io/0.12/index.html) - Unit testing for JavaScript.  
 
-## Web client libraries
+## Python libraries and server-side components
+> Installed on cameras, central server and installed as dependencies of the MeteorPi client libraries when users install those libraries. We don't directly distribute them, but if someone were to make a product using the MeteorPi libraries they'd inherit them as dependencies.
+
+ * [Firebird](http://www.firebirdsql.org/) - Firebird is a relational database offering many ANSI SQL standard features that runs on Linux, Windows, and a variety of Unix platforms.
+ * [Flask](http://flask.pocoo.org/) - Flask is a microframework for Python based on Werkzeug, Jinja 2 and good intentions.
+ * [Tornado](http://www.tornadoweb.org/en/stable/) - Tornado is a Python web framework and asynchronous networking library, originally developed at FriendFeed. (we use this during development, we will almost certainly use LightHTTPD and Apache or similar on the production cameras and central server respectively)
+
+## Web client libraries 
+> Distributed to client browsers by the camera and central servers. These aren't stored in our source code, they're pulled in by Bower during the build.
+
  * [RequireJS](http://requirejs.org/) (choice of MIT or new BSD, see [license on github](https://github.com/jrburke/requirejs/blob/master/LICENSE)) - RequireJS is a JavaScript file and module loader. 
  * [JQuery](https://jquery.com/) ([custom license](https://github.com/jquery/jquery/blob/master/LICENSE.txt)) - jQuery is a fast, small, and feature-rich JavaScript library. It makes things like HTML document traversal and manipulation, event handling, animation, and Ajax much simpler with an easy-to-use API that works across a multitude of browsers.
  * [Knockout](http://knockoutjs.com/) ([MIT](http://www.opensource.org/licenses/mit-license.php)) - Client-side component framework.
