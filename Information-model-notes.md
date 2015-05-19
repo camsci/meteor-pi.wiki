@@ -1,5 +1,7 @@
 # Information model
 
+# This is currently out of sync with the code, need to update it! #
+
 ## Single event model & arbitrary image files
 
 Events are captured over multiple frames from the camera and aggregated into a single event to be stored in the database / queried / returned by the API. In addition to the events we also allow for single image files to be generated from the camera outside the context of any events, these can be used for e.g. time lapse videos.
