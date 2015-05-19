@@ -15,7 +15,7 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
 
  * Standard Python tooling (included in Python platform)
    * Setuptools
-   * Virtualenv
+ * [Virtualenv](https://virtualenv.pypa.io/en/latest/) - Virtualenv is a tool to create isolated Python environments. (not required, but extremely helpful)
  * [Yeoman](http://yeoman.io/) - Yeoman helps you to kickstart new projects, prescribing best practices and tools to help you stay productive.
    * [Yeoman generator-ko](https://github.com/SteveSanderson/generator-ko) - Generator to help stub out projects based on Knockout.
  * [Bower](http://bower.io/) - A package manager for the web.
