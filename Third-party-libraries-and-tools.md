@@ -28,6 +28,10 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Gulp](http://gulpjs.com/) - The streaming build system. (used to assemble optimised versions of our web applications, including CSS and JS minification, module separation etc).
  * [Nose](https://nose.readthedocs.org/en/latest/) - Unit testing for Python.
  * [Karma](http://karma-runner.github.io/0.12/index.html) - Unit testing for JavaScript.  
+ * [Scons]{http://www.scons.org/} - SCons is a replacement for GNU Make.
+
+## Location determination
+ * gpsd
 
 ## Python libraries and server-side components
 > Installed on cameras, central server and installed as dependencies of the MeteorPi client libraries when users install those libraries. We don't directly distribute them, but if someone were to make a product using the MeteorPi libraries they'd inherit them as dependencies.
@@ -35,6 +39,14 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Firebird](http://www.firebirdsql.org/) - Firebird is a relational database offering many ANSI SQL standard features that runs on Linux, Windows, and a variety of Unix platforms.
  * [Flask](http://flask.pocoo.org/) - Flask is a microframework for Python based on Werkzeug, Jinja 2 and good intentions.
  * [Tornado](http://www.tornadoweb.org/en/stable/) - Tornado is a Python web framework and asynchronous networking library, originally developed at FriendFeed. (we use this during development, we will almost certainly use LightHTTPD and Apache or similar on the production cameras and central server respectively)
+
+## Video processing and analysis
+ * libpng
+ * libgsl
+ * libav
+ * libx264
+ * [astrometry.net]{astrometry.net} - Automatic determination of camera orientation by star recognition
+ * [luvcview]{http://sourceforge.net/projects/v4l-lib/files/Luvcview/} - luvcview. We don't depend on this, but we do use source code from it.
 
 ## Web client libraries 
 > Distributed to client browsers by the camera and central servers. These aren't stored in our source code, they're pulled in by Bower during the build.
