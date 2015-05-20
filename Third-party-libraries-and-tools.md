@@ -28,7 +28,7 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Gulp](http://gulpjs.com/) - The streaming build system. (used to assemble optimised versions of our web applications, including CSS and JS minification, module separation etc).
  * [Nose](https://nose.readthedocs.org/en/latest/) - Unit testing for Python.
  * [Karma](http://karma-runner.github.io/0.12/index.html) - Unit testing for JavaScript.  
- * [Scons]{http://www.scons.org/} - SCons is a replacement for GNU Make.
+ * [Scons](http://www.scons.org/) - SCons is a replacement for GNU Make.
 
 ## Location determination
  * gpsd
