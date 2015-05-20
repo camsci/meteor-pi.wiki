@@ -45,8 +45,8 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * libgsl
  * libav
  * libx264
- * [astrometry.net]{astrometry.net} - Automatic determination of camera orientation by star recognition
- * [luvcview]{http://sourceforge.net/projects/v4l-lib/files/Luvcview/} - luvcview. We don't depend on this, but we do use source code from it.
+ * [astrometry.net](astrometry.net) - Automatic determination of camera orientation by star recognition
+ * [luvcview](http://sourceforge.net/projects/v4l-lib/files/Luvcview/) - luvcview. We don't depend on this, but we do use source code from it.
 
 ## Web client libraries 
 > Distributed to client browsers by the camera and central servers. These aren't stored in our source code, they're pulled in by Bower during the build.
