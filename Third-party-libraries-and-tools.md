@@ -30,9 +30,6 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Karma](http://karma-runner.github.io/0.12/index.html) - Unit testing for JavaScript.  
  * [Scons](http://www.scons.org/) - SCons is a replacement for GNU Make.
 
-## Location determination
- * gpsd
-
 ## Python libraries and server-side components
 > Installed on cameras, central server and installed as dependencies of the MeteorPi client libraries when users install those libraries. We don't directly distribute them, but if someone were to make a product using the MeteorPi libraries they'd inherit them as dependencies.
 
@@ -40,7 +37,14 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Flask](http://flask.pocoo.org/) - Flask is a microframework for Python based on Werkzeug, Jinja 2 and good intentions.
  * [Tornado](http://www.tornadoweb.org/en/stable/) - Tornado is a Python web framework and asynchronous networking library, originally developed at FriendFeed. (we use this during development, we will almost certainly use LightHTTPD and Apache or similar on the production cameras and central server respectively)
 
+## Location determination
+> Runs on the Raspberry Pi in the camera to acquire location from GPS etc.
+
+ * gpsd
+
 ## Video processing and analysis
+> Tools run on the Raspberry Pi in the camera to perform image analysis and registration.
+
  * libpng
  * libgsl
  * libav
