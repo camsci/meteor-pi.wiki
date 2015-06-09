@@ -18,6 +18,14 @@ It takes groups of 3-4 frames (set by `TRIGGER_FRAMEGROUP`), and stacks them tog
 
 A map is made of such pixels, and each pixel keeps a counter of how many times it has met the criteria above. A search is made for groups of more than 10 connected pixels which all satisfy the above, but pixels are excluded from the counting if they have previously triggered more than twice as often as the average pixel. This excludes trees, houses, etc, which don't move but change brightness lots.
 
+Groups are also excluded if they span fewer than three lines of the image, so that line artifacts are ignored.
+
 Once a group of 10 or more connected pixels is found, its centroid is calculated, and it is registered as a bright object detection.
 
-A registry is kept of the bright objects which are currently being tracked. If this new detection is within 100 pixels of an object currently being tracked
+A registry is kept of the bright objects which are currently being tracked. If this new detection is within 100 pixels of an object currently being tracked, it is assumed to be the same object, and is added to a catalogue of sightings of that object.
+
+Otherwise, the detection is taken to be of a new object.
+
+Objects remain in the registry until either (a) they have been there for 30 seconds (we won't be able to make a video of the object unless we dump it now, as the rolling buffer's about to overwrite itself), or (b) it's not been sighted for 2 seconds.
+
+When an object is purged from the registry, it is discarded if it was only seen once. Otherwise, a video is generated and other metadata stored.
