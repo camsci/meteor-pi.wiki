@@ -29,3 +29,13 @@ Otherwise, the detection is taken to be of a new object.
 Objects remain in the registry until either (a) they have been there for 30 seconds (we won't be able to make a video of the object unless we dump it now, as the rolling buffer's about to overwrite itself), or (b) it's not been sighted for 2 seconds.
 
 When an object is purged from the registry, it is discarded if it was only seen once. Otherwise, a video is generated and other metadata stored.
+
+## Time lapse photography
+
+In addition to meteor hunting, the cameras also record time lapse exposures. Presently these are taken once every 30 seconds, for 29 seconds.
+
+This is set up so that there is almost always a time lapse exposure in progress -- thus if users want to make star trial diagrams by stacking the images together they'll get continuous lines marking the path of each star, without gaps between the exposures.
+
+These time lapse exposures of semantic type `meteorpi:timelapse/lensCorr` are made simply by averaging video frames over the duration of the exposure. Barrel correction is applied to the image.
+
+Time lapse exposures of type `meteorpi:timelapse/bgrdSub/lensCorr` are made by subtracting an estimate of the sky background from each pixel, and then applying a gain of 5x to the image. The sky background is estimated to be the modal (i.e. most common) brightness of each pixel over the preceding 20 minutes. The statistical metric is used because it kills hot pixels, but is insensitive to the fact that some pixels have had stars pass through them for a couple of minutes. It does kill Polaris, though.
