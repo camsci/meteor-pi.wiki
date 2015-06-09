@@ -23,3 +23,13 @@ The following metadata fields are defined on events:
 `amplitudeTimeIntegrated` -- The integrated excess of all the pixels in the object above their average values during the whole duration of the object.
 
 `amplitudePeak` --  The integrated excess of all the pixels in the object above their average values in the frame where the object is brightest.
+
+`sunRA` - The right ascension of the Sun (degs; J2000 coordinates).
+
+`sunDec` - The declination of the Sun (degs; J2000 coordinates).
+
+`sunAlt` - The altitude of the Sun above the horizon (degs; usually negative).
+
+`sunAz` - The azimuth of the Sun (degrees east of north).
+
+`skyClarity` - An estimate of the fraction of the sky which is clear (0-1).
