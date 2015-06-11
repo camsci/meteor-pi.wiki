@@ -1,3 +1,5 @@
+#Lighttpd Configuration
+
 It's slow, but running a Lighttpd server with SSL, fastCGI and Flask works.
 
 First install lighttpd on the pi and enable the appropriate modules:
