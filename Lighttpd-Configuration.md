@@ -40,6 +40,14 @@ alias.url = (
 )
 ````
 
+Set up a default self-signed certificate:
+
+````
+# cd /etc/lighttpd/
+# openssl req -new -x509 -keyout lighttpd.pem -out lighttpd.pem -days 365 -nodes
+# chmod 400 lighttpd.pem
+````
+
 Modify `src/cameraWebsite/src/app/meteorpi-client.js` to use `/api/` as the urlPrefix for the API client, as the default configuration is to run on the same host and a different port.
 
 Obtain bower, and use it to fetch the website dependencies:
