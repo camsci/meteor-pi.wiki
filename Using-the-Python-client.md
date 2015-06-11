@@ -1,4 +1,4 @@
-##Introduction
+#MeteorPi Python Client
 
 Part of the MeteorPi project is a Python client which can be used to access data in a MeteorPi node (camera or central server) directly from your own Python code. This client accesses the same APIs (Application Programmer Interface) as used by the web interface, so anything you can do through the web UI can be done from your own code.
 
