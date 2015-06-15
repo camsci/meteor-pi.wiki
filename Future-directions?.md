@@ -3,6 +3,7 @@ While working on MeteorPi it’s become obvious to all involved that there’s t
 
 ##What is MeteorPi?
 If we disregard the problem domain, that of spotting moving objects in the night sky, we can consider the MeteorPi nodes (where, due to software homogeneity, both Cameras and the Central Server count as nodes) as boxes which perform the following functions:
+
 1. They capture data. In MeteorPi they use their camera, and GPS module to capture images and video, and location respectively.
 2. They perform local processing of data. In MeteorPi we apply Dominic’s image processing code and event detection to the captured video to extract interesting spatiotemporal regions, and we use astrometry.net and the GPS sensor to derive location and orientation properties which can be used to interpret data from the camera.
 3. They store these data, in particular:
