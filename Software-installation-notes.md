@@ -31,7 +31,6 @@ pip install fdb
 * Install all the dependencies of luvcview.
 
 First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
-```
 
 Then:
 
