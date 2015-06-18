@@ -11,6 +11,18 @@
 * Raspberry Pi 2
   - £27 each or possibly cheaper if we talk to the foundation
 
+* Local storage: hard disk
+  - £45
+  - http://www.amazon.co.uk/Toshiba-HDTB310EK3AA-Canvio-Portable-External/dp/B00KWHJY7Q/ref=sr_1_3?s=computers&ie=UTF8&qid=1434663574&sr=1-3&keywords=1tb+external+hard+drive
+
+* Local storage: SD card
+  - £5 (for 16GB)
+  - http://www.amazon.co.uk/Kingston-Technology-microSDHC-Class-adapter/dp/B0036V9AGU/ref=sr_1_2?s=computers&ie=UTF8&qid=1434663713&sr=1-2&keywords=sd+card+16gb
+
+* Relay board for turning camera on/off
+  - <£5 (guess by Dominic; Dave to confirm)
+  - Part number to be supplied by Dave
+
 * Frame grabber
   - <£8
   - A bit random as only some of these work, and you can't tell until you have one
@@ -28,6 +40,9 @@
 * Tripod
   - <£8
   - http://www.ebay.co.uk/itm/Heavy-Duty-Flexible-Compact-Grip-Octopus-Tripod-Stand-For-Digital-DC-Camera-S-/171806585720?pt=LH_DefaultDomain_3&hash=item2800787378
+
+* A nice box for putting bit in
+  - Need Dave's input here
 
 * Black fabric for reducing reflections
   - <£5
