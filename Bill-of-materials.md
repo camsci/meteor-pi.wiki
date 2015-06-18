@@ -1,7 +1,7 @@
 
 List of the bits needed to build a MeteorPi installation.
 
-The total cost of the bits below is currently £435. This does not include a box to put the bits in.
+The total cost of the bits below is currently £470. This does not include a box to put the bits in.
 
 * Watec 902H2 ultimate camera
   - £270 each or £250 each for 10
@@ -25,6 +25,10 @@ The total cost of the bits below is currently £435. This does not include a box
 * Relay board for turning camera on/off
   - <£5 (guess by Dominic; Dave to confirm)
   - Part number to be supplied by Dave
+
+* USB GPS receiver
+  - £35
+  - http://www.amazon.co.uk/GlobalSat-BU-353S4-Receiver-PORTABLE-RECEIVER/dp/B00F437ALU/ref=sr_1_2?ie=UTF8&qid=1434668661&sr=8-2&keywords=usb+gps
 
 * Frame grabber
   - <£8
