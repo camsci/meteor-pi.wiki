@@ -1,4 +1,7 @@
 
+List of the bits needed to build a MeteorPi installation.
+
+The total cost of the bits below is currently £435. This does not include a box to put the bits in.
 
 * Watec 902H2 ultimate camera
   - £270 each or £250 each for 10
