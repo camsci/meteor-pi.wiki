@@ -1,3 +1,184 @@
+# Dominic's Pi2
+
+These are the steps Dominic follows to get a Pi2 to run the MeteorPi camera control software.
+
+I start from the latest Raspbian (2015-02-16-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+
+Then I follow these steps:
+
+* Boot up a Pi into the SD card
+
+* Set the user and root passwords:
+
+```bash
+passwd # Set user password
+sudo su
+passwd # Set root password
+```
+
+* Install required raspbian packages
+
+```bash
+apt-get update
+apt-get dist-upgrade
+apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
+dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
+apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools
+apt-get install python-tornado python-flask nodejs npm
+pip install fdb
+```
+
+* Install all the dependencies of luvcview.
+
+First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
+```
+
+Then:
+
+```bash
+apt-get update
+apt-get build-dep luvcview
+```
+
+* Set Pi to be headless
+
+This step is currently followed to give cameras static IPs where they can be found on the local network. When cameras are deployed in schools we're likely to skip this step and use DHCP.
+
+Edit the file `/etc/network/interfaces` and insert the lines:
+
+```
+iface eth0 inet static
+address 192.168.1.62
+netmask 255.255.255.0
+gateway 192.168.1.1
+```
+
+* Pull code off github
+
+As written below, this step needs an ssh key to be generated and added to the allowed list on github. Soon we will use http instead:
+
+```bash
+git clone git@github.com:camsci/meteor-pi.git
+```
+
+* Build code
+
+```bash
+cd meteor-pi
+mkdir datadir
+cd src/gnomonicStack/
+./prettymake
+cd ../videoProcess/
+./prettymake openmax=1
+```
+
+* Set up rpi watchdog
+
+Raspberry Pis are sometimes not very stable. This step sets up a watchdog timer to reboot the Pi if the Linux kernel stops running. In practice this doesn't actually seem very effective, but there's no reason not to have the watchdog turned on...
+
+```bash
+echo "bcm2708_wdog" | sudo tee -a /etc/modules
+sudo apt-get install watchdog
+sudo update-rc.d watchdog defaults
+```
+Then edit the file `/etc/watchdog.conf` as root, and uncomment these lines:
+
+```
+#max-load-1             = 24
+#watchdog-device        = /dev/watchdog
+```
+
+* Install astrometry.net from source
+
+```bash
+cd
+wget http://astrometry.net/downloads/astrometry.net-0.46.tar.bz2
+tar xjf astrometry.net-0.46.tar.bz2
+cd astrometry.net-0.46
+make
+make py
+make extra
+sudo make install
+cd /usr/local/astrometry/data
+wget http://broiler.astrometry.net/~dstn/4100/index-4113.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4114.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4115.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4116.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4117.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4118.fits
+wget http://broiler.astrometry.net/~dstn/4100/index-4119.fits
+```
+* Set up firebird database
+
+```bash
+sudo su
+source /etc/firebird/*/SYSDBA.password
+gsec -user sysdba -password $ISC_PASSWORD
+```
+
+Type this into the firebird commandline:
+
+```
+add meteorpi -pw meteorpi
+```
+
+* Install Tom's database schema and python modules
+
+```bash
+cd /home/pi/meteor-pi/src/sql
+sudo ./rebuild.sh
+cd ../pythonModules/meteorpi_model
+sudo python setup.py install
+cd ../meteorpi_fdb
+sudo python setup.py install
+```
+
+* Add the external harddisk to file system table
+
+Create a directory to mount the hard disk into:
+
+```bash
+mkdir -p /mnt/harddisk
+```
+
+Edit the file `/etc/fstab` and add this line:
+
+```
+/dev/sda1 /mnt/harddisk  ext4  defaults,noauto 0 0
+```
+
+The `noauto` setting is necessary to allow the Pi to boot up when the hard disk is not plugged in. However it does mean the software needs to check whether the hard disk is present. Possibly omit this setting in production systems.
+
+* Link the external hark disk into the meteor-pi software installation
+
+By default, the meteor pi software dumps its data files into a directory called `datadir` in the root of the git working copy. To get it to dump the data onto the hard disk rather than the SD card, create a symbolic link:
+
+```bash
+ln -s /mnt/harddisk/pi/ datadir
+```
+
+* Run the observing code on boot
+
+Currently I run the python script `/home/pi/meteor-pi/src/cameraControl/main.py` manually, as root, to set the camera running. It then observes all night every night, importing its observations into Firebird the following morning.
+
+In production, we will need to run this python script from inside `/etc/rc.local`.
+
+# Duplicating SD cards
+
+Having following the steps above, I shut down the RPi, and take an image of the SD card using `dd`:
+
+```bash
+dd if=/dev/mmcblk0 bs=1M count=4096 | gzip -c > meteorpi.img.gz
+```
+
+This can then be duplicated onto other SD cards:
+
+```bash
+gunzip -c meteorpi.img.gz | dd of=/dev/mmcblk0 bs=1M
+```
+
+Before using in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
+
 # Tom's Pi2
 
 I've taken the latest Raspbian (2015-02-16-raspbian-wheezy) and built a custom kernel (now version 3.18.9-v7+) Note - on the pi2 the kernel image file is /boot/kernel7.img, so you need to either give your new kernel this name or, as I did, add a 'kernel=xxx' to the /boot/config.txt
