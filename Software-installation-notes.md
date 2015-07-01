@@ -1,4 +1,4 @@
-# Dominic's Pi2
+# Setting up a Raspbian image for a MeteorPi camera
 
 These are the steps Dominic follows to get a Pi2 to run the MeteorPi camera control software.
 
@@ -121,15 +121,20 @@ Type this into the firebird commandline:
 add meteorpi -pw meteorpi
 ```
 
-* Install Tom's database schema and python modules
+* Create a virtual python environment to run the camera control scripts in
+
+```bash
+cd /home/pi/meteor-pi/
+virtualenv meteorpi_python
+source ./meteorpi_python/bin/activate
+pip install meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cache
+```
+
+* Set up the firebird database
 
 ```bash
 cd /home/pi/meteor-pi/src/sql
 sudo ./rebuild.sh
-cd ../pythonModules/meteorpi_model
-sudo python setup.py install
-cd ../meteorpi_fdb
-sudo python setup.py install
 ```
 
 * Add the external harddisk to file system table
