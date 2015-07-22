@@ -54,10 +54,9 @@ gateway 192.168.1.1
 
 * Pull code off github
 
-As written below, this step needs an ssh key to be generated and added to the allowed list on github. Soon we will use http instead:
-
 ```bash
-git clone git@github.com:camsci/meteor-pi.git
+cd
+git clone https://github.com/camsci/meteor-pi.git
 ```
 
 * Build code
@@ -125,8 +124,8 @@ add meteorpi -pw meteorpi
 
 ```bash
 cd /home/pi/meteor-pi/
-virtualenv meteorpi_python
-source ./meteorpi_python/bin/activate
+virtualenv virtual-env
+source ./virtual-env/bin/activate
 pip install meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cache
 ```
 
