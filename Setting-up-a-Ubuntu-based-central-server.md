@@ -88,11 +88,10 @@ The contents of the file should be as follows:
         WSGIPassAuthorization On
         WSGIDaemonProcess meteorapplication user=ubuntu group=ubuntu threads=5
         WSGIScriptAlias /api /home/ubuntu/meteorapplication.wsgi
-        <Directory /home/meteorpi/www>
+        <Directory /home/ubuntu>
                 WSGIProcessGroup meteorapplication
                 WSGIApplicationGroup %{GLOBAL}
-                Order deny,allow
-                Allow from all
+                Require all granted
         </Directory>
 </VirtualHost>
 ```
