@@ -2,7 +2,7 @@
 
 These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
 
-We start from the latest version of Raspbian (2015-02-16-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
 
 Then I follow these steps:
 
@@ -50,7 +50,7 @@ Once the Pi is rebooted, you should be able to log into it via the address `mete
 
 You now have two options. Either you can assign your Raspberry Pi a static IP address, or you can allow it to get its own address via DHCP.
 
-** DHCP
+1. DHCP
 
 This should already be enabled by default. The file `/etc/network/interfaces` should contain the line:
 
@@ -58,7 +58,7 @@ This should already be enabled by default. The file `/etc/network/interfaces` sh
 iface eth0 inet dhcp
 ```
 
-** Static IP address
+2. Static IP address
 
 Edit the file `/etc/network/interfaces` and insert the lines:
 
