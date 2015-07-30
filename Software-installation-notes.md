@@ -2,11 +2,20 @@
 
 These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
 
-We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image, e.g.:
+
+```bash
+wget http://downloads.raspberrypi.org/raspbian_latest
+unzip 2015-05-05-raspbian-wheezy.zip
+sudo dd bs=4M if=2015-05-05-raspbian-wheezy.img of=/dev/sdg
+sudo sync
+```
+
+Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small. But if you don't plan to duplicate this software image, you can expand the partition to fill the whole SD card.
 
 Then I follow these steps:
 
-* Boot up a Pi into the SD card
+* Boot up a Raspberry Pi into the SD card
 
 * Set the user and root passwords:
 
