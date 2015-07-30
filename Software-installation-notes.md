@@ -1,8 +1,8 @@
 # Setting up a Raspbian image for a MeteorPi camera
 
-These are the steps Dominic follows to get a Pi2 to run the MeteorPi camera control software.
+These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
 
-I start from the latest Raspbian (2015-02-16-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+We start from the latest version of Raspbian (2015-02-16-raspbian-wheezy), which is available as a 3.2GB SD card image. Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
 
 Then I follow these steps:
 
@@ -24,8 +24,9 @@ apt-get dist-upgrade
 apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
 apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv
-apt-get install python-tornado python-flask nodejs npm
-pip install fdb
+apt-get install python-tornado python-flask nodejs npm avahi-daemon
+insserv avahi-daemon
+/etc/init.d/avahi-daemon restart
 ```
 
 * Install all the dependencies of luvcview.
@@ -39,9 +40,25 @@ apt-get update
 apt-get build-dep luvcview
 ```
 
-* Set Pi to be headless
+* Set up network interface to Pi
 
-This step is currently followed to give cameras static IPs where they can be found on the local network. When cameras are deployed in schools we're likely to skip this step and use DHCP.
+Choose a hostname for your pi, e.g. `meteorpi64`.
+
+This should be set in `/etc/hostname` and on one of the lines corresponding to 127.0.0.1 in `/etc/hosts`.
+
+Once the Pi is rebooted, you should be able to log into it via the address `meteorpi64.local` or similar.
+
+You now have two options. Either you can assign your Raspberry Pi a static IP address, or you can allow it to get its own address via DHCP.
+
+** DHCP
+
+This should already be enabled by default. The file `/etc/network/interfaces` should contain the line:
+
+```
+iface eth0 inet dhcp
+```
+
+** Static IP address
 
 Edit the file `/etc/network/interfaces` and insert the lines:
 
@@ -126,7 +143,7 @@ add meteorpi -pw meteorpi
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
 source ./virtual-env/bin/activate
-pip install meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cache
+pip install fdb meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cache
 ```
 
 * Set up the firebird database
