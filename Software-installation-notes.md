@@ -162,6 +162,32 @@ cd /home/pi/meteor-pi/src/sql
 sudo ./rebuild.sh
 ```
 
+* Run the observing code on boot
+
+Currently I run the python script `/home/pi/meteor-pi/src/cameraControl/main.py` manually, as root, to set the camera running. It then observes all night every night, importing its observations into Firebird the following morning.
+
+In production, we will need to run this python script from inside `/etc/rc.local`.
+
+# Duplicating SD cards
+
+Having following the steps above, I shut down the RPi, and take an image of the SD card using `dd`:
+
+```bash
+dd if=/dev/mmcblk0 bs=1M count=4096 | gzip -c > meteorpi.img.gz
+```
+
+This can then be duplicated onto other SD cards:
+
+```bash
+gunzip -c meteorpi.img.gz | dd of=/dev/mmcblk0 bs=1M
+```
+
+Before using in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
+
+# Optional step: adding a hard disk to the setup
+
+If you want to store your observations on an external hard disk, rather than on the SD card, these steps need to be followed.
+
 * Add the external harddisk to file system table
 
 Create a directory to mount the hard disk into:
@@ -185,28 +211,6 @@ By default, the meteor pi software dumps its data files into a directory called 
 ```bash
 ln -s /mnt/harddisk/pi/ datadir
 ```
-
-* Run the observing code on boot
-
-Currently I run the python script `/home/pi/meteor-pi/src/cameraControl/main.py` manually, as root, to set the camera running. It then observes all night every night, importing its observations into Firebird the following morning.
-
-In production, we will need to run this python script from inside `/etc/rc.local`.
-
-# Duplicating SD cards
-
-Having following the steps above, I shut down the RPi, and take an image of the SD card using `dd`:
-
-```bash
-dd if=/dev/mmcblk0 bs=1M count=4096 | gzip -c > meteorpi.img.gz
-```
-
-This can then be duplicated onto other SD cards:
-
-```bash
-gunzip -c meteorpi.img.gz | dd of=/dev/mmcblk0 bs=1M
-```
-
-Before using in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
 
 # Tom's Pi2
 
