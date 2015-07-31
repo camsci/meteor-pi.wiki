@@ -1,4 +1,4 @@
-[[Introduction to Meteor Pi]]
+[Introduction to Meteor Pi](Home)
 
 [[Building your own Meteor Pi camera]]
 * [[Bill of materials]]
