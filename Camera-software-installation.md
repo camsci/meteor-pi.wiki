@@ -15,11 +15,9 @@ Just under 4GB of space is needed to install all the additional extra software w
 
 If you don't plan to duplicate this software image, you can expand the partition to fill the whole SD card at this stage.
 
-Then I follow these steps:
+Having booted a Raspberry Pi into the SD card, I follow these steps:
 
-1. Boot up a Raspberry Pi into the SD card
-
-1. Set the user and root passwords:
+#### Set the user and root passwords
 
 ```bash
 passwd # Set user password
@@ -27,7 +25,7 @@ sudo su
 passwd # Set root password
 ```
 
-1. Install required raspbian packages
+#### Install required raspbian packages
 
 ```bash
 apt-get update
@@ -39,7 +37,7 @@ insserv avahi-daemon
 /etc/init.d/avahi-daemon restart
 ```
 
-* Install all the dependencies of luvcview.
+#### Install all the dependencies of luvcview.
 
 First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
 
@@ -50,7 +48,7 @@ apt-get update
 apt-get build-dep luvcview
 ```
 
-* Set up network interface to Pi
+#### Set up network interface to Pi
 
 Choose a hostname for your pi, e.g. `meteorpi64`.
 
@@ -60,7 +58,7 @@ Once the Pi is rebooted, you should be able to log into it via the address `mete
 
 You now have two options. Either you can assign your Raspberry Pi a static IP address, or you can allow it to get its own address via DHCP.
 
-1. DHCP
+##### Option 1: DHCP
 
 This should already be enabled by default. The file `/etc/network/interfaces` should contain the line:
 
@@ -68,7 +66,7 @@ This should already be enabled by default. The file `/etc/network/interfaces` sh
 iface eth0 inet dhcp
 ```
 
-2. Static IP address
+##### Option 2: Static IP address
 
 Edit the file `/etc/network/interfaces` and insert the lines:
 
@@ -79,14 +77,14 @@ netmask 255.255.255.0
 gateway 192.168.1.1
 ```
 
-* Pull code off github
+#### Pull an image of the MeteorPi control software from github
 
 ```bash
 cd
 git clone https://github.com/camsci/meteor-pi.git
 ```
 
-* Build code
+#### Build code
 
 ```bash
 cd meteor-pi
@@ -97,7 +95,7 @@ cd ../videoProcess/
 ./prettymake openmax=1
 ```
 
-* Set up rpi watchdog
+#### Set up rpi watchdog
 
 Raspberry Pis are sometimes not very stable. This step sets up a watchdog timer to reboot the Pi if the Linux kernel stops running. In practice this doesn't actually seem very effective, but there's no reason not to have the watchdog turned on...
 
@@ -113,7 +111,9 @@ Then edit the file `/etc/watchdog.conf` as root, and uncomment these lines:
 #watchdog-device        = /dev/watchdog
 ```
 
-* Install astrometry.net from source
+#### Install astrometry.net from source
+
+Astrometry.net is used to automatically determine the direction in which the camera is pointing.
 
 ```bash
 cd
@@ -133,7 +133,7 @@ wget http://broiler.astrometry.net/~dstn/4100/index-4117.fits
 wget http://broiler.astrometry.net/~dstn/4100/index-4118.fits
 wget http://broiler.astrometry.net/~dstn/4100/index-4119.fits
 ```
-* Set up firebird database
+#### Set up firebird database
 
 ```bash
 sudo su
@@ -147,7 +147,7 @@ Type this into the firebird commandline:
 add meteorpi -pw meteorpi
 ```
 
-* Create a virtual python environment to run the camera control scripts in
+#### Create a virtual python environment to run the camera control scripts in
 
 ```bash
 cd /home/pi/meteor-pi/
@@ -172,16 +172,16 @@ cd ../meteorpi_server
 python setup.py install
 ```
 
-* Set up the firebird database
+#### Set up the firebird database
 
 ```bash
 cd /home/pi/meteor-pi/src/sql
 sudo ./rebuild.sh
 ```
 
-* Set up nodejs (required by web interface)
+#### Set up nodejs (required by web interface)
 
-Unfortunately nodejs is quite bleeding edge as software goes, and the packaged version in raspbian doesn't work too well. So it needs to be compiled from source:
+Unfortunately nodejs is quite bleeding edge as software goes, and the packaged version in raspbian doesn't work too well. So it needs to be compiled from source. This may take 1-2 hours.
 
 ```bash
 cd
@@ -198,7 +198,7 @@ cd /home/pi/meteor-pi/src/cameraWebsite
 bower install
 ```
 
-* Set up web control interface for camera
+#### Set up web control interface for camera
 
 ```bash
 sudo su
@@ -251,7 +251,7 @@ a2ensite meteorpi64.local.conf
 service apache2 restart
 ```
 
-* Run the observing code on boot
+#### Run the observing code on boot
 
 Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 
@@ -259,7 +259,7 @@ Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 # Run MeteorPi
 /home/pi/meteor-pi/src/cameraControl/observe.sh &
 ```
-* Configure your installation
+#### Configure your installation
 
 Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and a name to use for your camera installation. If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a unique installation name.
 
@@ -267,7 +267,7 @@ Names for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS. W
 
 Note that the latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. We recommend that individuals may wish to choose the coordinates of a road junction or park close to their home, to avoid disclosing exactly where they live.
 
-# Duplicating SD cards
+### Duplicating SD cards
 
 Having following the steps above, I shut down the RPi, and take an image of the SD card using `dd`:
 
@@ -283,11 +283,11 @@ gunzip -c meteorpi.img.gz | dd of=/dev/mmcblk0 bs=1M
 
 Before using in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
 
-# Optional step: adding a hard disk to the setup
+### Optional step: adding a hard disk to the setup
 
 If you want to store your observations on an external hard disk, rather than on the SD card, these steps need to be followed.
 
-* Add the external harddisk to file system table
+#### Add the external harddisk to file system table
 
 Create a directory to mount the hard disk into:
 
@@ -303,7 +303,7 @@ Edit the file `/etc/fstab` and add this line:
 
 The `noauto` setting is necessary to allow the Pi to boot up when the hard disk is not plugged in. However it does mean the software needs to check whether the hard disk is present. Possibly omit this setting in production systems.
 
-* Link the external hark disk into the meteor-pi software installation
+#### Link the external hark disk into the meteor-pi software installation
 
 By default, the meteor pi software dumps its data files into a directory called `datadir` in the root of the git working copy. To get it to dump the data onto the hard disk rather than the SD card, create a symbolic link:
 
