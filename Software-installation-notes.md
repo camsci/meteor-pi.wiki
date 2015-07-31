@@ -32,8 +32,7 @@ apt-get update
 apt-get dist-upgrade
 apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
-apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv
-apt-get install python-tornado python-flask nodejs npm avahi-daemon
+apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask nodejs npm avahi-daemon
 insserv avahi-daemon
 /etc/init.d/avahi-daemon restart
 ```
@@ -160,6 +159,59 @@ pip install fdb meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cac
 ```bash
 cd /home/pi/meteor-pi/src/sql
 sudo ./rebuild.sh
+```
+
+* Set up web control interface for camera
+
+```bash
+sudo su
+cd /etc/apache2/mods-enabled/
+ln -s ../mods-available/rewrite.load
+ln -s ../mods-available/ssl.conf
+ln -s ../mods-available/ssl.load
+```
+
+Install the following file as `/etc/apache2/sites-available/meteorpi64.local.conf`, replacing all references to `meteorpi64` with the chosen hostname of your raspberry pi:
+
+```
+<VirtualHost *:80>
+        ServerName meteorpi64.local
+        RewriteEngine on
+        ReWriteCond %{SERVER_PORT} !^443$
+        RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
+</VirtualHost>
+<VirtualHost *:443>
+        DocumentRoot /home/pi/meteor-pi/src/cameraWebsite/src
+        ServerName meteorpi64.local
+        SSLEngine On
+        SSLCertificateFile    /home/pi/meteor-pi/www/meteorpi_cert.pem
+        SSLCertificateKeyFile /home/pi/meteor-pi/www/meteorpi_cert.key
+        WSGIPassAuthorization On
+        WSGIDaemonProcess meteorapplication user=www-data group=www-data threads=5
+        WSGIScriptAlias /api /home/pi/meteor-pi/www/meteorapplication.wsgi
+        <Directory /home/pi/meteor-pi>
+                WSGIProcessGroup meteorapplication
+                WSGIApplicationGroup %{GLOBAL}
+                Order allow,deny
+                allow from all
+        </Directory>
+</VirtualHost>
+```
+
+Create an https for the web interface:
+
+```bash
+sudo pi
+cd /home/meteor-pi/www
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout meteorpi_cert.key -out meteorpi_cert.pem
+```
+
+Enable the website:
+
+```bash
+sudo su
+a2ensite meteorpi64.local.conf
+service apache2 restart
 ```
 
 * Run the observing code on boot
