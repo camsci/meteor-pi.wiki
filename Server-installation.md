@@ -1,10 +1,10 @@
-# Setting up a central server
+These instructions describe how to set up a central database server for cameras to upload their observations to. Cambridge Science Centre host one such server at `https://meteorpi.cambridgesciencecentre.org`, but you may set up one of your own.
 
-These instructions cover setting up a server to act as a central database for cameras in a network to upload their observations to.
+The server does not control any cameras or make any observations of its own. It merely stores observations which are uploaded to it, and presents a web interface for browsing them. It also presents a RESTful interface which may be accessed using the `meteorpi_client` python module.
 
 I start from a base install of Ubuntu 12.04 Server.
 
-First, install the required packages:
+#### Install the required packages
 
 ```bash
 sudo apt-get install apache2 libapache2-mod-wsgi nodejs npm python-pip python-virtualenv git firebird2.5-super
@@ -13,13 +13,13 @@ cd /usr/bin
 sudo ln -s nodejs node
 ```
 
-Then, check out the MeteorPi code:
+#### Check out the MeteorPi code from github
 
 ```bash
 git clone https://github.com/camsci/meteor-pi.git
 ```
 
-* Set up the required user accounts in the Firebird database:
+#### Set up the required user accounts in the Firebird database
 
 ```bash
 sudo su
@@ -33,7 +33,7 @@ Type this into the firebird commandline:
 add meteorpi -pw meteorpi
 ```
 
-* Create a virtual python environment to run the camera control scripts in
+#### Create a virtual python environment
 
 ```bash
 cd ~/meteor-pi/
@@ -42,14 +42,14 @@ source ./virtual-env/bin/activate
 pip install meteorpi_model meteorpi_fdb python-dateutil backports.functools_lru_cache
 ```
 
-* Set up the firebird database
+#### Set up the firebird database schema
 
 ```bash
 cd ~/meteor-pi/src/sql
 sudo ./rebuild.sh
 ```
 
-* Enable required apache modules
+#### Enable required apache modules
 
 ```bash
 sudo su
@@ -60,12 +60,12 @@ ln -s ../mods-available/ssl.load
 ln -s ../mods-available/socache_shmcb.load 
 ```
 
-* Set up virtual host for meteorpi server
+#### Set up virtual host for meteorpi server
 
 ```bash
 sudo su
 cd /etc/apache2/sites-available
-vim meteorpi2.britastro.org.conf
+vim meteorpi.cambridgesciencecentre.org.conf
 ```
 
 Note that the filename in the last line should match the hostname of your server.
@@ -74,14 +74,14 @@ The contents of the file should be as follows:
 
 ````xml
 <VirtualHost *:80>
-        ServerName meteorpi2.britastro.org
+        ServerName meteorpi.cambridgesciencecentre.org
         RewriteEngine on
         ReWriteCond %{SERVER_PORT} !^443$
         RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
 </VirtualHost>
 <VirtualHost *:443>
         DocumentRoot /home/ubuntu/meteor-pi/src/cameraWebsite/src
-        ServerName meteorpi2.britastro.org
+        ServerName meteorpi.cambridgesciencecentre.org
         SSLEngine On
         SSLCertificateFile    /home/ubuntu/meteorpi_cert.pem
         SSLCertificateKeyFile /home/ubuntu/meteorpi_cert.key
@@ -141,7 +141,7 @@ Edit `src/cameraWebsite/src/app/meteorpi-client.js` to set its base URL to `/api
 * Restart the web server
 
 ```bash
-a2ensite meteorpi2.britastro.org
+a2ensite meteorpi.cambridgesciencecentre.org
 sudo apachectl restart
 ```
 
