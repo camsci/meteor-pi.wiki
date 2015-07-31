@@ -1,5 +1,3 @@
-# Setting up a Raspbian image for a MeteorPi camera
-
 These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
 
 We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image, e.g.:
