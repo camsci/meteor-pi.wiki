@@ -32,8 +32,7 @@ apt-get update
 apt-get dist-upgrade
 apt-get install openssh-server gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
-apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask avahi-daemon
-apt-get install scons build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev
+apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask avahi-daemon build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev
 insserv avahi-daemon
 /etc/init.d/avahi-daemon restart
 ```
@@ -152,7 +151,7 @@ add meteorpi -pw meteorpi
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
 source ./virtual-env/bin/activate
-pip install fdb pyfits scipy pillow python-dateutil backports.functools_lru_cache
+pip install RPi.GPIO fdb pyfits scipy pillow python-dateutil backports.functools_lru_cache
 cd pythonModules/meteorpi_model
 python setup.py install
 cd pythonModules/meteorpi_fdb
@@ -250,9 +249,9 @@ Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 ```
 * Configure your installation
 
-Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and name of your observing site. If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a camera name.
+Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and a name to use for your camera installation. If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a unique installation name.
 
-We usually use names of the form `[town] - [surname]` for individuals, or `[town] - [institution]` for organisations.
+Names for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS. Words should be separated with dashes. We usually use names of the form `[town]-[surname]` for individuals, or `[town]-[institution]` for organisations.
 
 Note that the latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. We recommend that individuals may wish to choose the coordinates of a road junction or park close to their home, to avoid disclosing exactly where they live.
 
