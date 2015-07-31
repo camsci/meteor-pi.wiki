@@ -1,6 +1,8 @@
 These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
 
-We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image, e.g.:
+The steps below including building a number of pieces of software from source, and although this is simply a case of pasting commands into a terminal, it can take 4-6 hours to complete.
+
+We start from the latest version of Raspbian (2015-05-05-raspbian-wheezy), which is available as a 3.2GB SD card image. You can copy it onto an SD card as follows, being careful to replace `/dev/sdg` with the Linux device corresponding to your SD card (getting this wrong may corrupt your hard disk!). More information is available on the Raspberry Pi website.
 
 ```bash
 wget http://downloads.raspberrypi.org/raspbian_latest
@@ -9,13 +11,15 @@ sudo dd bs=4M if=2015-05-05-raspbian-wheezy.img of=/dev/sdg
 sudo sync
 ```
 
-Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this, because it's easier to duplicate onto other SD cards via `dd` if it's relatively small. But if you don't plan to duplicate this software image, you can expand the partition to fill the whole SD card.
+Just under 4GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 4GB. I don't make it any larger than this (at this stage), because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+
+If you don't plan to duplicate this software image, you can expand the partition to fill the whole SD card at this stage.
 
 Then I follow these steps:
 
-* Boot up a Raspberry Pi into the SD card
+1. Boot up a Raspberry Pi into the SD card
 
-* Set the user and root passwords:
+1. Set the user and root passwords:
 
 ```bash
 passwd # Set user password
@@ -23,7 +27,7 @@ sudo su
 passwd # Set root password
 ```
 
-* Install required raspbian packages
+1. Install required raspbian packages
 
 ```bash
 apt-get update
@@ -235,7 +239,7 @@ Create an https for the web interface:
 
 ```bash
 sudo pi
-cd /home/meteor-pi/www
+cd /home/pi/meteor-pi/www
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout meteorpi_cert.key -out meteorpi_cert.pem
 ```
 
