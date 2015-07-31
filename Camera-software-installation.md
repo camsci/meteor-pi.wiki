@@ -151,12 +151,22 @@ add meteorpi -pw meteorpi
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
 source ./virtual-env/bin/activate
+```
+
+Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
+
+```bash
 pip install RPi.GPIO fdb numpy scipy pyfits pillow python-dateutil backports.functools_lru_cache
-cd pythonModules/meteorpi_model
+```
+
+Now install the camera database interface libraries:
+
+```bash
+cd src/pythonModules/meteorpi_model
 python setup.py install
-cd pythonModules/meteorpi_fdb
+cd ../meteorpi_fdb
 python setup.py install
-cd pythonModules/meteorpi_server
+cd ../meteorpi_server
 python setup.py install
 ```
 
