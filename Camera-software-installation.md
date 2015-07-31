@@ -152,7 +152,7 @@ add meteorpi -pw meteorpi
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
 source ./virtual-env/bin/activate
-pip install fdb pyfits scipy python-imaging python-dateutil backports.functools_lru_cache
+pip install fdb pyfits scipy imaging python-dateutil backports.functools_lru_cache
 cd pythonModules/meteorpi_model
 python setup.py install
 cd pythonModules/meteorpi_fdb
