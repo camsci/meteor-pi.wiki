@@ -173,9 +173,11 @@ cd node-v0.12.7/
 ./configure
 make
 sudo make install
-npm update
-npm install npm -g
-
+sudo npm update
+sudo npm install npm -g
+sudo npm install bower -g
+cd /home/pi/meteor-pi/src/cameraWebsite
+bower install
 ```
 
 * Set up web control interface for camera
@@ -233,9 +235,19 @@ service apache2 restart
 
 * Run the observing code on boot
 
-Currently I run the python script `/home/pi/meteor-pi/src/cameraControl/main.py` manually, as root, to set the camera running. It then observes all night every night, importing its observations into Firebird the following morning.
+Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 
-In production, we will need to run this python script from inside `/etc/rc.local`.
+```bash
+# Run MeteorPi
+/home/pi/meteor-pi/src/cameraControl/observe.sh &
+```
+* Configure your installation
+
+Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and name of your observing site. If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a camera name.
+
+We usually use names of the form `[town] - [surname]` for individuals, or `[town] - [institution]` for organisations.
+
+Note that the latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. We recommend that individuals may wish to choose the coordinates of a road junction or park close to their home, to avoid disclosing exactly where they live.
 
 # Duplicating SD cards
 
