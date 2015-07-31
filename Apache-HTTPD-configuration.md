@@ -10,18 +10,18 @@ To run over HTTPS, which is essential as we use basic authorization headers whic
 
 ## Virtual Host Configuration
 
-Add the following file into `/etc/apache2/sites-available/` called `meteorpi.britastro.org.conf` (match to your actual host name). Once you've created it activate it using `sudo a2ensite meteorpi.britastro.org.conf`.
+Add the following file into `/etc/apache2/sites-available/` called `meteorpi.cambridgesciencecentre.org.conf` (match to your actual host name). Once you've created it activate it using `sudo a2ensite meteorpi.cambridgesciencecentre.org.conf`.
 
 ````xml
 <VirtualHost *:80>
-        ServerName meteorpi.britastro.com
+        ServerName meteorpi.cambridgesciencecentre.org
         RewriteEngine on
         ReWriteCond %{SERVER_PORT} !^443$
         RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
 </VirtualHost>
 <VirtualHost *:443>
         DocumentRoot /home/meteorpi/git/meteor-pi/src/cameraWebsite/src
-        ServerName meteorpi.britastro.com
+        ServerName meteorpi.cambridgesciencecentre.org
         SSLEngine On
         SSLCertificateFile    /home/meteorpi/meteorpi_cert.pem
         SSLCertificateKeyFile /home/meteorpi/meteorpi_cert.key
