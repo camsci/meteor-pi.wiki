@@ -30,7 +30,7 @@ passwd # Set root password
 ```bash
 apt-get update
 apt-get dist-upgrade
-apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
+apt-get install openssh-server gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
 apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask avahi-daemon
 apt-get install scons build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev
@@ -152,7 +152,13 @@ add meteorpi -pw meteorpi
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
 source ./virtual-env/bin/activate
-pip install fdb meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cache
+pip install fdb pyfits scipy python-imaging python-dateutil backports.functools_lru_cache
+cd pythonModules/meteorpi_model
+python setup.py install
+cd pythonModules/meteorpi_fdb
+python setup.py install
+cd pythonModules/meteorpi_server
+python setup.py install
 ```
 
 * Set up the firebird database
