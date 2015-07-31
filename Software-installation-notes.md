@@ -32,7 +32,7 @@ apt-get update
 apt-get dist-upgrade
 apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
-apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask nodejs npm avahi-daemon
+apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask avahi-daemon
 insserv avahi-daemon
 /etc/init.d/avahi-daemon restart
 ```
@@ -159,6 +159,23 @@ pip install fdb meteorpi_model meteorpi_fdb dateutil backports.functools_lru_cac
 ```bash
 cd /home/pi/meteor-pi/src/sql
 sudo ./rebuild.sh
+```
+
+* Set up nodejs (required by web interface)
+
+Unfortunately nodejs is quite bleeding edge as software goes, and the packaged version in raspbian doesn't work too well. So it needs to be compiled from source:
+
+```bash
+cd
+wget https://nodejs.org/dist/v0.12.7/node-v0.12.7.tar.gz
+tar xvfz node-v0.12.7.tar.gz
+cd node-v0.12.7/
+./configure
+make
+sudo make install
+npm update
+npm install npm -g
+
 ```
 
 * Set up web control interface for camera
