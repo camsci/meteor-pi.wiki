@@ -88,7 +88,8 @@ git clone https://github.com/camsci/meteor-pi.git
 
 ```bash
 cd meteor-pi
-mkdir datadir
+mkdir -p datadir/firebird_files
+sudo chgrp www-data datadir/firebird_files
 cd src/gnomonicStack/
 ./prettymake
 cd ../videoProcess/
