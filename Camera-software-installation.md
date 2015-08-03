@@ -25,27 +25,14 @@ sudo su
 passwd # Set root password
 ```
 
-#### Install required raspbian packages
+#### Install packages required to make the Pi headless
 
 ```bash
 apt-get update
 apt-get dist-upgrade
-apt-get install openssh-server gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev vim git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
-dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
-apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask avahi-daemon build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev libblas-dev liblapack-dev libblas3gf liblapack3gf gfortran
+apt-get install openssh-server vim avahi-daemon
 insserv avahi-daemon
 /etc/init.d/avahi-daemon restart
-```
-
-#### Install all the dependencies of luvcview.
-
-First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
-
-Then:
-
-```bash
-apt-get update
-apt-get build-dep luvcview
 ```
 
 #### Set up network interface to Pi
@@ -75,6 +62,25 @@ iface eth0 inet static
 address 192.168.1.62
 netmask 255.255.255.0
 gateway 192.168.1.1
+```
+
+#### Install required raspbian packages
+
+```bash
+apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
+dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
+apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev libblas-dev liblapack-dev libblas3gf liblapack3gf gfortran
+```
+
+#### Install all the dependencies of luvcview.
+
+First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
+
+Then:
+
+```bash
+apt-get update
+apt-get build-dep luvcview
 ```
 
 #### Pull an image of the MeteorPi control software from github
