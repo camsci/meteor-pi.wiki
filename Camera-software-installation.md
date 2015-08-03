@@ -166,17 +166,7 @@ Various python packages now need to be installed within the virtual environment.
 
 ```bash
 pip install RPi.GPIO fdb numpy scipy pyfits pillow python-dateutil backports.functools_lru_cache
-```
-
-Now install the camera database interface libraries:
-
-```bash
-cd src/pythonModules/meteorpi_model
-python setup.py install
-cd ../meteorpi_fdb
-python setup.py install
-cd ../meteorpi_server
-python setup.py install
+pip install meteorpi_model meteorpi_fdb meteorpi_server
 ```
 
 #### Set up the firebird database
