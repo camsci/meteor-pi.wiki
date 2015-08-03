@@ -74,7 +74,7 @@ apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfi
 
 #### Install all the dependencies of luvcview.
 
-First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources` and uncommenting the line which starts `apt-src`.
+First it is necessary to pull source packages into the apt database. Do this by editing the file `/etc/apt/sources.list` and uncommenting the final line, which starts `apt-src`.
 
 Then:
 
