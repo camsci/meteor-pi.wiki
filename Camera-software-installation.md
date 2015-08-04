@@ -258,18 +258,40 @@ Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 ```
 #### Configure your installation
 
-Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and a name to use for your camera installation. If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a unique installation name.
+Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and a name to use for your camera installation.
 
-Names for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS. Words should be separated with dashes. We usually use names of the form `[town]-[surname]` for individuals, or `[town]-[institution]` for organisations.
+Note that every camera MUST have a unique name. Names for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS.
 
-Note that the latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. We recommend that individuals may wish to choose the coordinates of a road junction or park close to their home, to avoid disclosing exactly where they live.
+If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a unique installation name. We usually separate words with dashes, and use names of the form `[town]-[surname]` for individuals, or `[town]-[institution]` for organisations. If somebody has multiple cameras we append "-2", "-3", etc, to the camera names.
+
+The latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. Individuals may wish to choose the coordinates of a road junction or park close to their home to avoid disclosing exactly where they live.
+
+#### Set up a user account and export configuration
+
+There are two python scripts you probably want to run at this stage.
+
+The first is to create user logins for the camera web interface:
+
+```bash
+python /home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateUser.py
+```
+
+You should leave the `roles` option as its default value of `user import admin` to give the account you create full administrative privileges. Run the script multiple times to create multiple logins. Note that you can create more account later through the web interface if required.
+
+The second task is to configure your camera to upload its data to an external server, if required. Before you do this, you need to have added your log in details to the remote server to the file `installation_info.py` (see the previous step):
+
+```bash
+python /home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/defaultExports.py
+```
+
+This will configure your camera to upload all events and images to the remote server. If you don't run this, the camera will simply not upload its data to any external location.
 
 ### Duplicating SD cards
 
-Having following the steps above, I shut down the RPi, and take an image of the SD card using `dd`:
+Having following the steps above, if you want to make multiple copies of the setup, you should shut down the RPi and take an image of the SD card using `dd`:
 
 ```bash
-dd if=/dev/mmcblk0 bs=1M count=4096 | gzip -c > meteorpi.img.gz
+dd if=/dev/mmcblk0 bs=1M count=4200 | gzip -c > meteorpi.img.gz
 ```
 
 This can then be duplicated onto other SD cards:
@@ -278,11 +300,15 @@ This can then be duplicated onto other SD cards:
 gunzip -c meteorpi.img.gz | dd of=/dev/mmcblk0 bs=1M
 ```
 
-Before using in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
+Before using each image in a RPi, use `gparted` to expand the 4GB partition to fill the whole SD card.
+
+Remember that you also need to edit the file `/home/pi/meteor-pi/installation-info.py` to give each camera a unique name.
 
 ### Optional step: adding a hard disk to the setup
 
-If you want to store your observations on an external hard disk, rather than on the SD card, these steps need to be followed.
+MeteorPi cameras typically generate around 250-350MB of data each night. We prefer to use large SD cards, as 64GB SD cards are now available for a reasonable price and hard disks can a susceptible to failure when exposed to large temperature changes in an outdoor environment.
+
+However, if you want to store your observations on an external hard disk, rather than on the SD card, the steps below can be followed.
 
 #### Add the external harddisk to file system table
 
