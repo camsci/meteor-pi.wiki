@@ -69,7 +69,7 @@ gateway 192.168.1.1
 ```bash
 sudo apt-get install gpsd gpsd-clients libjpeg-dev libpng-dev libgsl0-dev git qiv screen mplayer libavutil-dev libavcodec-dev libavformat-dev libx264-dev scons firebird2.5-superclassic
 dpkg-reconfigure firebird2.5-superclassic # automatically start firebird server
-sudo apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev libblas-dev liblapack-dev libblas3gf liblapack3gf gfortran
+sudo apt-get install libcairo2-dev libcfitsio3-dev libnetpbm10-dev netpbm python-pyfits python-scipy python-imaging python-dateutil python-pip swig ffmpeg python-setuptools python-virtualenv apache2 libapache2-mod-wsgi python-tornado python-flask build-essential libpcre++-dev libboost-dev libboost-program-options-dev libboost-thread-dev libboost-filesystem-dev libblas-dev liblapack-dev libblas3gf liblapack3gf gfortran libffi-dev libssl-dev
 ```
 
 #### Install all the dependencies of luvcview.
@@ -165,8 +165,7 @@ source ./virtual-env/bin/activate
 Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
 
 ```bash
-pip install RPi.GPIO fdb numpy scipy pyfits pillow python-dateutil backports.functools_lru_cache
-pip install meteorpi_model meteorpi_fdb meteorpi_server
+pip install RPi.GPIO fdb numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil backports.functools_lru_cache meteorpi_model meteorpi_fdb meteorpi_server
 ```
 
 #### Set up the firebird database
