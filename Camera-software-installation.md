@@ -124,9 +124,9 @@ Astrometry.net is used to automatically determine the direction in which the cam
 
 ```bash
 cd
-wget http://astrometry.net/downloads/astrometry.net-0.46.tar.bz2
-tar xjf astrometry.net-0.46.tar.bz2
-cd astrometry.net-0.46
+wget http://astrometry.net/downloads/astrometry.net-0.50.tar.bz2
+tar xjf astrometry.net-0.50.tar.bz2
+cd astrometry.net-0.50
 make
 make py
 make extra
@@ -165,7 +165,13 @@ source ./virtual-env/bin/activate
 Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
 
 ```bash
-pip install RPi.GPIO fdb numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil backports.functools_lru_cache meteorpi_model meteorpi_fdb meteorpi_server
+pip install RPi.GPIO fdb numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil backports.functools_lru_cache
+cd /home/pi/meteor-pi/src/pythonModules/meteorpi_model
+python setup.py install
+cd ../meteorpi_fdb
+python setup.py install
+cd ../meteorpi_server
+python setup.py install
 ```
 
 #### Set up the firebird database
