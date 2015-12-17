@@ -1,4 +1,6 @@
-These are the steps we follow to set up a Raspberry Pi 2 Model B to control a MeteorPi camera.
+# Meteor Pi software setup (Raspberry Pi)
+
+This page lists the steps we follow to set up a Raspberry Pi 2 Model B to control a Meteor Pi camera. [Separately](Software-setup-pc), you can find the steps we follow to set up a desktop PC or laptop to take the place of the Raspberry Pi.
 
 The steps below including building a number of pieces of software from source, and although this is simply a case of pasting commands into a terminal, it can take 4-6 hours to complete.
 
@@ -83,7 +85,7 @@ sudo apt-get update
 sudo apt-get build-dep luvcview
 ```
 
-#### Pull an image of the MeteorPi control software from github
+#### Pull an image of the Meteor Pi control software from github
 
 ```bash
 cd
@@ -258,7 +260,7 @@ service apache2 restart
 Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 
 ```bash
-# Run MeteorPi
+# Run Meteor Pi
 /home/pi/meteor-pi/src/cameraControl/observe.sh &
 ```
 #### Configure your installation
@@ -267,7 +269,7 @@ Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the lo
 
 Note that every camera MUST have a unique name. Names for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS.
 
-If you plan to upload your observations to the official MeteorPi servers, please contact us to be assigned a unique installation name. We usually separate words with dashes, and use names of the form `[town]-[surname]` for individuals, or `[town]-[institution]` for organisations. If somebody has multiple cameras we append "-2", "-3", etc, to the camera names.
+If you plan to upload your observations to the official Meteor Pi servers, please contact us to be assigned a unique installation name. We usually separate words with dashes, and use names of the form `[town]-[surname]` for individuals, or `[town]-[institution]` for organisations. If somebody has multiple cameras we append "-2", "-3", etc, to the camera names.
 
 The latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. Individuals may wish to choose the coordinates of a road junction or park close to their home to avoid disclosing exactly where they live.
 
@@ -311,7 +313,7 @@ Remember that you also need to edit the file `/home/pi/meteor-pi/installation-in
 
 ### Optional step: adding a hard disk to the setup
 
-MeteorPi cameras typically generate around 250-350MB of data each night. We prefer to use large SD cards, as 64GB SD cards are now available for a reasonable price and hard disks can a susceptible to failure when exposed to large temperature changes in an outdoor environment.
+Meteor Pi cameras typically generate around 250-350MB of data each night. We prefer to use large SD cards, as 64GB SD cards are now available for a reasonable price and hard disks can a susceptible to failure when exposed to large temperature changes in an outdoor environment.
 
 However, if you want to store your observations on an external hard disk, rather than on the SD card, the steps below can be followed.
 

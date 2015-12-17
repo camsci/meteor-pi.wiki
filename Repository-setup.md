@@ -13,7 +13,7 @@ cd /usr/bin
 sudo ln -s nodejs node
 ```
 
-#### Check out the MeteorPi code from github
+#### Check out the Meteor Pi code from github
 
 ```bash
 git clone https://github.com/camsci/meteor-pi.git
@@ -60,7 +60,7 @@ ln -s ../mods-available/ssl.load
 ln -s ../mods-available/socache_shmcb.load 
 ```
 
-#### Set up virtual host for meteorpi server
+#### Set up virtual host for Meteor Pi server
 
 ```bash
 sudo su

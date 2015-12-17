@@ -1,4 +1,4 @@
-I've set up Sphinx to build docs for the modules in src/pythonModules. To make it run you'll need to get Sphinx itself along with the theme I've used. This must be done from a virtualenv where the meteorPi modules are installed in at least develop mode, so from a clean system:
+I've set up Sphinx to build docs for the modules in src/pythonModules. To make it run you'll need to get Sphinx itself along with the theme I've used. This must be done from a virtualenv where the Meteor Pi modules are installed in at least develop mode, so from a clean system:
 
 ````
 > virtualenv env

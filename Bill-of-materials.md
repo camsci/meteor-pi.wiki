@@ -1,5 +1,5 @@
 
-List of the bits needed to build a MeteorPi installation.
+List of the bits needed to build a Meteor Pi installation.
 
 The total cost of the bits below is currently £470. This does not include a box to put the bits in.
 

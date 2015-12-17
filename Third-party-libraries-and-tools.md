@@ -1,6 +1,6 @@
 # Third Party Libraries and Tools
 
-Add any tools, libraries, APIs etc we're using in MeteorPi here, along with license details. Partly to give credit, partly to ensure that we're not violating licenses, using commercial software where we should't be, that kind of thing.
+Add any tools, libraries, APIs etc we're using in Meteor Pi here, along with license details. Partly to give credit, partly to ensure that we're not violating licenses, using commercial software where we should't be, that kind of thing.
 
 ## Languages and runtimes
 > Not distributed, but required by server and client systems at either build or runtime.
@@ -13,7 +13,7 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
 ## IDEs etc
 > These must be optional - it must always be possible to build the entire codebase from a basic linux-like command line (ideally also from OSX and Windows but Linux is the primary target).
 
- * [PyCharm](https://www.jetbrains.com/pycharm/) - Excellent all-round IDE for Python, [Tom](https://github.com/tomoinn) is using the professional version, but the community edition (which is free in terms of cost) has most of the same functionality when it comes to the Python parts of the project. The professional version includes Javascript and database tooling missing from the community one, it's a paid license but there's the option for a license for non-commercial (i.e. you're not being paid) work on open source projects such as MeteorPi. The MeteorPi team can't use that (we're paid) but contributors could potentially do so. 
+ * [PyCharm](https://www.jetbrains.com/pycharm/) - Excellent all-round IDE for Python, [Tom](https://github.com/tomoinn) is using the professional version, but the community edition (which is free in terms of cost) has most of the same functionality when it comes to the Python parts of the project. The professional version includes Javascript and database tooling missing from the community one, it's a paid license but there's the option for a license for non-commercial (i.e. you're not being paid) work on open source projects such as Meteor Pi. The Meteor Pi team can't use that (we're paid) but contributors could potentially do so.
 
 ## Build tools
 > Necessary software to build the server and client components, including Python modules, web UI and image processing logic.
@@ -31,7 +31,7 @@ Add any tools, libraries, APIs etc we're using in MeteorPi here, along with lice
  * [Scons](http://www.scons.org/) - SCons is a replacement for GNU Make.
 
 ## Python libraries and server-side components
-> Installed on cameras, central server and installed as dependencies of the MeteorPi client libraries when users install those libraries. We don't directly distribute them, but if someone were to make a product using the MeteorPi libraries they'd inherit them as dependencies.
+> Installed on cameras, central server and installed as dependencies of the Meteor Pi client libraries when users install those libraries. We don't directly distribute them, but if someone were to make a product using the Meteor Pi libraries they'd inherit them as dependencies.
 
  * [Firebird](http://www.firebirdsql.org/) - Firebird is a relational database offering many ANSI SQL standard features that runs on Linux, Windows, and a variety of Unix platforms.
  * [Flask](http://flask.pocoo.org/) - Flask is a microframework for Python based on Werkzeug, Jinja 2 and good intentions.

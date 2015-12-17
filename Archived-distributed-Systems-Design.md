@@ -1,8 +1,8 @@
-# MeteorPi Distributed Computing
-Nodes in the MeteorPi project, particularly those attached to cameras, are capable of stand-alone operation. They run their own internal web interfaces and provide API access to their data. Some functionality, however, requires that we automatically replicate or otherwise export some or all of these data to other nodes. This document describes the approach we plan to take to this class of requirements.
+# Meteor Pi Distributed Computing
+Nodes in the Meteor Pi project, particularly those attached to cameras, are capable of stand-alone operation. They run their own internal web interfaces and provide API access to their data. Some functionality, however, requires that we automatically replicate or otherwise export some or all of these data to other nodes. This document describes the approach we plan to take to this class of requirements.
 
 ## Requirements
-To support the distributed computing requirements of MeteorPi we have the following requirements:
+To support the distributed computing requirements of Meteor Pi we have the following requirements:
 * Must support Camera nodes which are on the ‘wrong’ side of a firewall and / or NAT, and which cannot be exposed explicitly on the public internet. This seems likely to be the case; even where schools have the requisite level of IT support to actually do fixed IP and port forwarding they’re likely to have policies in place which prevent us making use of this. The Camera nodes therefore must be able to push data, ideally over HTTP/HTTPS, reducing the requirement on the installation to allowing external access on those ports, something they probably already allow (although some kind of firewall / whitelist mechanism might exist with which we’d need to coexist)
 * Must be secure, specifically it must prevent unauthorised data push to non-terminal nodes.
 * Must be configurable, for both data quality and load optimisations, in terms of what it exports and to where.

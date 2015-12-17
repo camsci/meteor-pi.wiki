@@ -37,7 +37,7 @@ Add the following file into `/etc/apache2/sites-available/` called `meteorpi.cam
 </VirtualHost>
 ````
 
-Set up a virtual environment and install the meteorpi server code into it:
+Set up a virtual environment and install the Meteor Pi server code into it:
 
 ```
 > virtualenv /home/meteorpi/meteor-env
@@ -73,6 +73,6 @@ query_api.add_routes(meteor_app=meteor_app)
 application = meteor_app.app
 ````
 
-Check out the meteorpi project from git to get the camera website, or build it locally. You'll need to install node and bower at least, then run `bower install` from within `src/cameraWebsite` to get the various dependencies and libraries. Edit `src/cameraWebsite/src/app/meteorpi-client.js` to set its base URL to `/api/` rather than `http://localhost:12345`. Ensure that the `src/cameraWebsite/src` is readable by whatever user is running the web server, and either move or link it to an appropriate place. You want this directory to be the wwwdir for your virtual host.
+Check out the Meteor Pi project from git to get the camera website, or build it locally. You'll need to install node and bower at least, then run `bower install` from within `src/cameraWebsite` to get the various dependencies and libraries. Edit `src/cameraWebsite/src/app/meteorpi-client.js` to set its base URL to `/api/` rather than `http://localhost:12345`. Ensure that the `src/cameraWebsite/src` is readable by whatever user is running the web server, and either move or link it to an appropriate place. You want this directory to be the wwwdir for your virtual host.
 
 Once all this is done restart apache with `sudo apachectl restart` and hopefully everything should be running.

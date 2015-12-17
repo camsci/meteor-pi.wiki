@@ -1,4 +1,4 @@
-# MeteorPi Glossary
+# Meteor Pi Glossary
 
 Lots of the words we use in code, documentation and general chat about this project can have multiple meanings in regular conversation. This page exists to document exactly what we mean in certain cases.
 
