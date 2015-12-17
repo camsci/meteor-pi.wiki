@@ -1,18 +1,31 @@
 [Introduction to Meteor Pi](Home)
 
-[[Building your own Meteor Pi camera]]
+[The Meteor Pi hardware platform](Hardware-platform)
+
+[The Meteor Pi software platform](Software-platform)
+
+* [Meteor Pi's image processing](Image-processing)
+
+[How Meteor Pi stores observations](Database-overview)
+
+Building your own Meteor Pi camera
+
+* [Instructions](Building-a-camera)
+
 * [[Bill of materials]]
 
-[[Camera software installation]]
+Camera software setup
 
-[[Testing a Meteor Pi installation]]
+* [Setting up a Raspberry Pi](Software-setup-rpi)
 
-[[Server installation]]
+* [Setting up a PC](Software-setup-pc)
 
-Additional information
+[Setting up an observation repository](Repository-setup)
 
-[[Glossary]]
+[Structure of the Meteor Pi software](Code-structure)
 
-[[List of metadata fields]]
+* [[List of metadata fields]]
 
-[[List of semantic types]]
+* [[List of semantic types]]
+
+[[Future directions]]
