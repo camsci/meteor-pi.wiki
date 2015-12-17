@@ -1,3 +1,20 @@
+
+
+## Code
+
+If you think you might want to code something cool with our data you've got two options:
+
+1. You could write some Python code to search the database and do things with the results, we have four Python modules (database, server, model and client), you almost certainly mostly want to look at the client and the model classes it uses - these are defined in the repository at [src/pythonModules](https://github.com/camsci/meteor-pi/tree/master/src/pythonModules) if you want to see the code, or you can read the generated docs at [pythonhosted.org](https://pythonhosted.org/meteorpi_client/index.html). All our modules are uploaded regularly to PyPI, so a simple `pip install meteorpi_client` is enough to get started!
+2. You could extend our web interface. The source for this is at [src/cameraWebsite](https://github.com/camsci/meteor-pi/tree/master/src/cameraWebsite), which contains a KnockoutJS based rich client. While we run the website on the same machine as the database and HTTP server this isn't actually required - you could download the web code, make any changes or extensions you fancy, run it locally pointed at the API URL on your camera and everything should work just fine.
+
+There are loads of potential projects, we're working up some as workshops but in the meantime our current list is on the [wiki](https://github.com/camsci/meteor-pi/wiki/Ideas-for-projects) (where there's also other helpful information).
+
+
+
+
+
+
+
 #Lab-in-a-Box, a Pi Based Personal Laboratory
 While working on MeteorPi it’s become obvious to all involved that there’s the potential to re-use some or all of the work for other projects. This document is a proposal for how we could take the work that’s been done to date and use it to produce a base on which other, similar, projects could be built quickly and easily.
 
