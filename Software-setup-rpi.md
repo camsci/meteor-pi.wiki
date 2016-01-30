@@ -13,7 +13,7 @@ sudo dd bs=4M if=2015-11-21-raspbian-jessie.img of=/dev/sdg
 sudo sync
 ```
 
-Just under 5GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 5GB. I don't make it any larger than this (at this stage), because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
+Just under 6GB of space is needed to install all the additional extra software which is needed, so the first thing I do is to plug the SD card into a Linux machine and use `gparted` to expand the Raspbian partition to 6GB. I don't make it any larger than this (at this stage), because it's easier to duplicate onto other SD cards via `dd` if it's relatively small.
 
 If you don't plan to duplicate this software image, you can expand the partition to fill the whole SD card at this stage.
 
@@ -145,8 +145,8 @@ Astrometry.net is used to automatically determine the direction in which the cam
 
 ```bash
 cd
-wget http://astrometry.net/downloads/astrometry.net-0.67.tar.bz2
-tar xjf astrometry.net-0.67.tar.bz2
+wget http://astrometry.net/downloads/astrometry.net-0.67.tar.gz
+tar xfz astrometry.net-0.67.tar.gz
 cd astrometry.net-0.67
 make
 make py
@@ -173,7 +173,7 @@ source ./virtual-env/bin/activate
 Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
 
 ```bash
-pip install RPi.GPIO pyyaml MySQL-python numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil
+pip install RPi.GPIO pyyaml MySQL-python numpy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil
 cd /home/pi/meteor-pi/src/pythonModules/meteorpi_model
 python setup.py install
 cd ../meteorpi_fdb
@@ -283,7 +283,7 @@ gunzip -c meteorpi.img.gz | dd of=/dev/sdg bs=4M
 
 Note that it is VERY IMPORTANT to replace `/dev/sdg` with the device corresponding to the SD card. If you get the wrong device, you may wipe your hard disk instead of the SD card!
 
-Once you have made each copy, use `gparted` to expand the 5GB partition to fill the whole SD card.
+Once you have made each copy, use `gparted` to expand the 6GB partition to fill the whole SD card.
 
 You should also do this with your master copy before using it to observe.
 
