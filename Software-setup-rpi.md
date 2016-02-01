@@ -102,6 +102,20 @@ sudo apt-get update
 sudo apt-get build-dep luvcview
 ```
 
+#### Configure gpsd
+
+The GPS listener daemon needs to be configured to know where to find the GPS device it should get data from. Open the file `/etc/default/gpsd`, and change the line
+
+```
+DEVICES=""
+```
+
+to read
+
+```
+DEVICES="/dev/ttyUSB0"
+```
+
 #### Pull an image of the Meteor Pi control software from github
 
 ```bash
