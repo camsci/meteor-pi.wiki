@@ -173,10 +173,10 @@ source ./virtual-env/bin/activate
 Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
 
 ```bash
-pip install RPi.GPIO pyyaml MySQL-python numpy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil
+pip install RPi.GPIO pyyaml MySQL-python numpy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil flask
 cd /home/pi/meteor-pi/src/pythonModules/meteorpi_model
 python setup.py install
-cd ../meteorpi_fdb
+cd ../meteorpi_db
 python setup.py install
 cd ../meteorpi_server
 python setup.py install
@@ -216,6 +216,7 @@ cd /etc/apache2/mods-enabled/
 ln -s ../mods-available/rewrite.load
 ln -s ../mods-available/ssl.conf
 ln -s ../mods-available/ssl.load
+ln -s ../mods-available/socache_shmcb.load
 ```
 
 Install the following file as `/etc/apache2/sites-available/meteorpi-clean.local.conf`, replacing all references to `meteorpi-clean` with the chosen hostname of your raspberry pi:
@@ -239,8 +240,7 @@ Install the following file as `/etc/apache2/sites-available/meteorpi-clean.local
         <Directory /home/pi/meteor-pi>
                 WSGIProcessGroup meteorapplication
                 WSGIApplicationGroup %{GLOBAL}
-                Order allow,deny
-                allow from all
+                Require all granted
         </Directory>
 </VirtualHost>
 ```
@@ -270,7 +270,13 @@ First, shut the Pi down, and REMOVE THE POWER SUPPLY. If you remove the SD card 
 Unplug the SD card, and plug it into a PC. You can take an image of the SD card's contents using the `dd` command:
 
 ```bash
-dd if=/dev/sdg bs=4M count=5200 | gzip -c > meteorpi.img.gz
+dd if=/dev/sdg bs=4M count=1600 of=meteorpi-clean.img
+```
+
+or
+
+```bash
+dd if=/dev/sdg bs=4M count=1600 | gzip -c > meteorpi-clean.img.gz
 ```
 
 Note that you need to replace `/dev/sdg` with the device corresponding to the SD card. Make sure that the SD card is not mounted before you start taking the image, otherwise your image may be corrupted.
