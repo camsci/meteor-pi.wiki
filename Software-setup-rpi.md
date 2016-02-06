@@ -187,7 +187,8 @@ source ./virtual-env/bin/activate
 Various python packages now need to be installed within the virtual environment. This may take 2-3 hours.
 
 ```bash
-pip install RPi.GPIO pyyaml MySQL-python numpy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil flask
+export LC_ALL=C
+pip install RPi.GPIO pyyaml MySQL-python numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil flask
 cd /home/pi/meteor-pi/src/pythonModules/meteorpi_model
 python setup.py install
 cd ../meteorpi_db
@@ -243,7 +244,7 @@ Install the following file as `/etc/apache2/sites-available/meteorpi-clean.local
         RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
 </VirtualHost>
 <VirtualHost *:443>
-        DocumentRoot /home/pi/meteor-pi/src/observatoryWebsite/src
+        DocumentRoot /home/pi/meteor-pi/src/observatoryWebsite/dist
         ServerName meteorpi-clean.local
         SSLEngine On
         SSLCertificateFile    /home/pi/meteor-pi/www/meteorpi_cert.pem
