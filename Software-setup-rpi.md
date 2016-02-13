@@ -219,6 +219,8 @@ sudo make install
 sudo npm update
 sudo npm install npm -g
 sudo npm install bower -g
+sudo npm install less -g
+sudo npm install uglifyjs -g
 cd /home/pi/meteor-pi/src/observatoryWebsite
 bower install
 ```
