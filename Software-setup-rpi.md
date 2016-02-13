@@ -188,7 +188,7 @@ Various python packages now need to be installed within the virtual environment.
 
 ```bash
 export LC_ALL=C
-pip install RPi.GPIO pyyaml MySQL-python numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil flask
+pip install RPi.GPIO pyyaml MySQL-python numpy scipy pyfits pyopenssl ndg-httpsclient pyasn1 requests[security] pillow python-dateutil flask bcrypt
 cd /home/pi/meteor-pi/src/pythonModules/meteorpi_model
 python setup.py install
 cd ../meteorpi_db
