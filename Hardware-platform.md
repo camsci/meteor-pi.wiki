@@ -1,5 +1,6 @@
 # The Meteor Pi hardware platform
 
+![Meteor Pi hardware design](images/hardware_diagram.png){:style="float:right;margin:8px;}
 Most Meteor Pi observatories consist of a Watec 902H CCTV camera, connected to a Raspberry Pi 2 Mobel B, which analyses the video images in real time.
 
 It is possible to use other CCTV cameras, or other models of computer, however our control software is optimised to work well of the above combination.
