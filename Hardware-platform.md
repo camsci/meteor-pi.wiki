@@ -1,15 +1,103 @@
 # The Meteor Pi hardware platform
 
-![Meteor Pi hardware design](images/hardware_diagram.png){:style="float:right;margin:8px;}
-Most Meteor Pi observatories consist of a Watec 902H CCTV camera, connected to a Raspberry Pi 2 Mobel B, which analyses the video images in real time.
+The cameras we use for Meteor Pi are similar to those used by amateur
+astronomers who specialise in taking videos of shooting stars.
 
-It is possible to use other CCTV cameras, or other models of computer, however our control software is optimised to work well of the above combination.
+We feed the video footage into a Raspberry Pi 2 Model B, which analyses it in
+real time. It takes long-exposure photographs every 30 seconds, and is also
+motion sensitive. It records video clips of moving objects, together with a log
+of their recorded positions in the camera's field of view.
 
-Many additional peripherals can be added to this basic set up, such as GPS receivers (to make sure the internal clock used to time stamp observations is very accurate), and USB hard disks to allow for large number of observations to be stored.
+The image below shows what a Meteor Pi camera installation might look like:
+
+![A Meteor Pi camera](images/IMG_20150316_160453.jpg)
+
+The CCTV housing around the camera is essential to protect it from the
+elements. We typically use a Genie TPH4000 housing, which is a bit larger than
+necessary, but meets the IP67 rating of weather-proofing.
+
+This is important, because our cameras point at an angle that most CCTV cameras
+are not designed to do, angled above the horizontal. Cases that are rated to
+IP65 or IP66 are designed to withstand jets of water coming from above, but
+cannot stand complete immersion. A rating of IP67 means that the camera can be
+fully immersed in water and remain dry inside. This should mean they don't leak
+when pointed at unexpected angles.
+
+## The electronics box
+
+In this case, we've chosen to mount the Raspberry Pi and supporting hardware
+outdoors in a water-tight box.  However, we more typically keep it indoors and
+run the cable to the camera through a wall or window.
+
+The diagram below shows the electronics setup:
+
+![Meteor Pi hardware design](images/system_diagram.png)
+
+The key elements are as follows:
+
+* A GPS dongle is required in any systems where the Raspberry Pi does not have
+a permanent internet connection. It is
+optional otherwise. The system clocks in Raspberry Pis reset when power is
+removed, and it is essential that our systems know the time. They can do this
+either using internet time servers, or using a GPS dongle. Installing a GPS
+dongle also means that your observations are guaranteed to have the correct
+latitude and longitude associated with them.
+
+* A relay is used to disconnect the 12V power supply from the camera when it is
+not observing. This is essential
+as the sensitive cameras we use can be damaged if they're left pointing at the
+Sun for long periods. When power is disconnected, their shutters close,
+protecting the sensor. It is unlikely to be a problem if the camera is pointed
+at the Sun occasionally, but long term exposure is likely to lead to poor
+images.
+
+* A USB dongle is used to convert the analogue video signal from the CCTV
+camera into a webcam-like device that
+the Raspberry Pi can capture images from. We use "EasyCap" dongles, which are
+widely available from online retailers for £5-£10.
+
+Unfortunately, there are many Chinese manufacturers who sell these dongles,
+with a wide variety of different chipsets.  The dongles are completely
+indistinguishable until you plug them in, and very few online retailers specify
+what version they are selling. They probably don't know themselves. We've found
+that trial and error is the only way to find a dongle that works, but luckily
+as they're cheap compared to other parts of a Meteor Pi system, this is
+possible without breaking the bank.
+
+You can find more information about the issue
+[here](http://raspberry-at-home.com/video-grabber-for-raspberry-pi/).
+
+* You will need some storage on your Raspberry Pi to keep your observations on.
+
+We recommend against using a hard disk, as we've found these can fail very
+quickly if exposed to large temperature changes out of doors. However large SD
+cards are now available in 32 GB and 64 GB sizes very cheaply. Our cameras
+typically generate around 250 MB of data each night, and so these cards can
+hold many weeks of observations.
+ 
+Our software includes an automated facility to export observations to a remote
+server each day (or whenever an internet connection is available). We recommend
+that you use this, and so it does not matter if the SD card in your camera
+itself can only hold a few days of observations.
+
 
 ## Choice of camera
 
-The Watec 902H is an ideal choice of camera for Meteor Pi because they are exceptionally sensitive in low-light conditions. Compared, to other security cameras, they are much better at picking up faint structures in the night sky. We have found that even other brands of supposedly high sensitivity cameras can perform disappointingly in dark conditions, owing to internal noise-suppression which also suppresses faint stars.
+The cameras used in Meteor Pi observatories need to meet certain criteria:
+
+* They need to have high frame rates, e.g. 25 frames per second.
+
+* They need to be very light sensitive.
+
+The reason for these constraints are that shooting stars typically come and go
+within 0.2-0.5 seconds, and to track their paths across the sky, they need to
+be recorded in multiple frames of video.
+
+Most cameras can see very little in a 1/25th second exposure, and so a very
+good sensor is required.
+
+We follow the example of many amateur meteor-spotting groups in using the Watec
+902H series of cameras.
 
 Specifically, three models of camera work well, in increasing order of price:
 
@@ -19,33 +107,36 @@ Specifically, three models of camera work well, in increasing order of price:
 
 * Watec 902H2 Ultimate
 
-The principle advantage of the latter cameras is greater configurability. These cameras have a gain control -- if this is set too low, the pictures tend to come out black. If this is set too high, they can be extremely noisy. Only the 902H2 Ultimate has a fully manual gain knob that allows a happy medium to be found. The 902H and 902H2 Supreme have switches that allow the gain to be set to "low" or "high". The high setting is best, but produces noisy images.
+The principle advantage of the latter cameras is greater configurability. These
+cameras have a gain control -- if this is set too low, the pictures tend to
+come out black. If this is set too high, they can be extremely noisy. Only the
+902H2 Ultimate has a fully manual gain knob that allows a happy medium to be
+found. The 902H and 902H2 Supreme have switches that allow the gain to be set
+to "low" or "high". The high setting is best, but produces noisy images.
+
+They are much better at picking up faint structures in the night sky than other
+security cameras. We have found that even other brands of supposedly high
+sensitivity cameras can perform disappointingly in dark conditions, owing to
+internal noise-suppression which also suppresses faint stars.
+
 
 ## Choice of computer
 
-We designed Meteor Pi around a Raspberry Pi, because this is a low-cost low-power computer that it is quite easy to fit into a small waterproof box for mounting outdoors. Because it runs off a 5V power supply, we didn't need to worry about running mains electricity outdoors, and because of its low cost, we were relaxed about the possibility of weather damage.
+We designed Meteor Pi around a Raspberry Pi, because this is a low-cost
+low-power computer that it is quite easy to fit into a small waterproof box for
+mounting outdoors. Because it runs off a 5V power supply, we didn't need to
+worry about running mains electricity outdoors, and because of its low cost, we
+were relaxed about the possibility of weather damage.
 
-However, our software does demand that the computer analyse a video feed in real time, and analogue CCTV cameras produce 25 frames per second. This means that the Raspberry Pi is pushed very close to the limit of its computational power. It is essential to use a quad-core Raspberry Pi 2 Model B -- currently the most powerful model available. Lesser Raspberry Pis don't have the computational power to run our code.
+However, our software does demand that the computer analyse a video feed in
+real time, and analogue CCTV cameras produce 25 frames per second. This means
+that the Raspberry Pi is pushed very close to the limit of its computational
+power. It is essential to use a quad-core Raspberry Pi 2 Model B -- currently
+the most powerful model available. Lesser Raspberry Pis don't have the
+computational power to run our code.
 
-You can alternatively compile and run our code on many other platforms -- either other small ARM machines such as a BeagleBone, or a full-sized PC. You simply need to have some Linux-like environment in which you can run our Python and C code.
+You can alternatively compile and run our code on many other platforms --
+either other small ARM machines such as a BeagleBone, or a full-sized PC. You
+simply need to have some Linux-like environment in which you can run our Python
+and C code.
 
-## Feeding the video signal into the computer
-
-To feed the analogue video signal from the CCTV camera into the computer, we use an EasyCap USB video capture dongle. This appears to the computer as a webcam-like device,
-albeit with a fixed frame rate of 25 frames per second, as dictated by the analogue video signal.
-
-EasyCap dongles are readily available from many online retailers for £5-15. However, there is a complexity that these dongles come in many different versions, with entirely different electronics inside them. There are at least three different types, of which only one (Update: possibly two) are known to work well with a Raspberry Pi. See [this page](http://raspberry-at-home.com/video-grabber-for-raspberry-pi/) for more information (though it is a little out of date).
-
-Specifically, the UTV007 variant works well. I have heard reports of people getting the STK1160 variant to work. Insofar as I know, nobody has managed to get the Somagic variant to work under Linux.
-
-Unfortunately most online retailers don't advertise which version of the EasyCap dongle they are selling, so there can be a bit of pot luck in getting one that works. Luckily they're cheap enough that it's not too great a loss if the first one you buy doesn't work.
-
-## Optional accessories
-
-A USB GPS dongle can be a very useful addition. Meteor Pi observatories need to know where they are in order to make useful observations. This can be set up manually in the software's configuration files, but a GPS receiver ensures this is always set accurately, even when a camera is relocated.
-
-Each observatory also needs to have an accurate clock, so that when they see a meteor they can record the time they saw it. However, the internal clocks of Raspberry Pis reset themselves when the computer is turned off. If they have an internet connection, they automatically use this on start-up to find out what the time is, but this may not be an option out of doors.
-
-A GPS receiver ensures that the Raspberry Pi always has an accurate source of the current time, even when no internet connection is available.
-
-In short, it's possible to survive without a GPS dongle attached to your system, but it makes life a lot easier.
