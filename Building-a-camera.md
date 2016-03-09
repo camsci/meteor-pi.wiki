@@ -4,9 +4,9 @@ This page outlines the steps required to set up a Meteor Pi camera.
 
 * First you need to buy all the bits in our [bill of materials](Bill-of-materials).
 
-* Our [Hardware-platform] page describes how they fit together.
+* Our [hardware platform](Hardware-platform) page describes how they fit together.
 
-* Our [Software-setup-rpi] page describes how to make an SD card image for your Raspberry Pi.
+* Our [software setup](Software-setup-rpi) page describes how to make an SD card image for your Raspberry Pi.
 
 * Before you start observing, you will need to tune the focus and automatic gain of your camera. If you set the gain
 too high, your images will be very noisy. If you set it too low, your images will be very dark.
