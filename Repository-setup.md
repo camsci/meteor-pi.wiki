@@ -1,147 +1,52 @@
-These instructions describe how to set up a central database server for cameras to upload their observations to. Cambridge Science Centre host one such server at `https://meteorpi.cambridgesciencecentre.org`, but you may set up one of your own.
+These instructions describe how to set up a central database server for cameras to upload their observations to.
+Cambridge Science Centre host one such server at `https://meteorpi.cambridgesciencecentre.org`, but you may set up
+one of your own.
 
-The server does not control any cameras or make any observations of its own. It merely stores observations which are uploaded to it, and presents a web interface for browsing them. It also presents a RESTful interface which may be accessed using the `meteorpi_client` python module.
+This can be a useful thing to do for two reasons:
 
-I start from a base install of Ubuntu 12.04 Server.
+* If you have a Raspberry Pi controlling your observing set-up, and you want to use the web interface to browse
+your observations while the camera is observing, you will find it extremely sluggish due to the CPU load associated
+with observing. The solution is to export your observations to an external server (for example your desktop PC), and
+browse them there.
 
-#### Install the required packages
+* If you have multiple Meteor Pi cameras, you can browse all your observations in one common place if you set all
+the cameras to export to a common server.
 
-```bash
-sudo apt-get install apache2 libapache2-mod-wsgi nodejs npm python-pip python-virtualenv git firebird2.5-super
-sudo npm install -g bower
-cd /usr/bin
-sudo ln -s nodejs node
-```
+## Software set up
 
-#### Check out the Meteor Pi code from github
+Your server needs to have the Meteor Pi software installed on it, and have the Meteor Pi web interface set up.
+Instructions for how to do this can be [found here](Software-setup-pc).
 
-```bash
-git clone https://github.com/camsci/meteor-pi.git
-```
+The web interface needs to be visible across the network to the Raspberry Pi that is going to push observations
+to the server. You need to pick a virtual host name for the web interface (e.g. `my-meteorpi-server.local`) and
+configure the file `/etc/apache2/sites-available/meteorpi-clean.conf` to listen to this virtual host in place of
+`meteorpi-clean.local`.
 
-#### Set up the required user accounts in the Firebird database
-
-```bash
-sudo su
-source /etc/firebird/*/SYSDBA.password
-gsec -user sysdba -password $ISC_PASSWORD
-```
-
-Type this into the firebird commandline:
+You will probably also need to edit the `/etc/hosts` file on any machine that will need to access the server's web
+interface (including your Meteor Pi observing nodes), to add a line telling them the IP address of your server, e.g.
 
 ```
-add meteorpi -pw meteorpi
+127.0.0.1 my-meteorpi-server.local
 ```
 
-#### Create a virtual python environment
+You will need to create a user account on the server's web interface for the observing nodes to log into. You can do
+this using the script `src/cmdLineAdmin/updateUser.py`.
 
-```bash
-cd ~/meteor-pi/
-virtualenv virtual-env
-source ./virtual-env/bin/activate
-pip install meteorpi_model meteorpi_fdb python-dateutil backports.functools_lru_cache
-```
+## Setting up the export
 
-#### Set up the firebird database schema
+To set up an observing node to export its observations to your server, you need to specify three pieces of information:
 
-```bash
-cd ~/meteor-pi/src/sql
-sudo ./rebuild.sh
-```
+* The URL of the web interface running on the server, e.g. `https://my-meteorpi-server.local/api/importv2
+* The username of the account to use for uploads, e.g. `import_user`.
+* The password for this account.
 
-#### Enable required apache modules
+You should set these three items in the appropriate place in your `installation_info.py` file. You should then
+run the script `src/cmdLineAdmin/defaultExports.py`.
 
-```bash
-sudo su
-cd /etc/apache2/mods-enabled
-ln -s ../mods-available/rewrite.load
-ln -s ../mods-available/ssl.conf 
-ln -s ../mods-available/ssl.load
-ln -s ../mods-available/socache_shmcb.load 
-```
+To initiate the export of observations, the script `src/observationConntrol/exportData.py` needs to run. This
+should happen automatically once a day. It is safe to interrupt this script at any time. Next time it is run, it
+will pick up wherever it left off.
 
-#### Set up virtual host for Meteor Pi server
-
-```bash
-sudo su
-cd /etc/apache2/sites-available
-vim meteorpi.cambridgesciencecentre.org.conf
-```
-
-Note that the filename in the last line should match the hostname of your server.
-
-The contents of the file should be as follows:
-
-````xml
-<VirtualHost *:80>
-        ServerName meteorpi.cambridgesciencecentre.org
-        RewriteEngine on
-        ReWriteCond %{SERVER_PORT} !^443$
-        RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
-</VirtualHost>
-<VirtualHost *:443>
-        DocumentRoot /home/ubuntu/meteor-pi/src/cameraWebsite/src
-        ServerName meteorpi.cambridgesciencecentre.org
-        SSLEngine On
-        SSLCertificateFile    /home/ubuntu/meteorpi_cert.pem
-        SSLCertificateKeyFile /home/ubuntu/meteorpi_cert.key
-        WSGIPassAuthorization On
-        WSGIDaemonProcess meteorapplication user=ubuntu group=ubuntu threads=5
-        WSGIScriptAlias /api /home/ubuntu/meteorapplication.wsgi
-        <Directory /home/ubuntu>
-                WSGIProcessGroup meteorapplication
-                WSGIApplicationGroup %{GLOBAL}
-                Require all granted
-        </Directory>
-</VirtualHost>
-```
-
-* Create an SSH key
-
-```bash
-cd
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout meteorpi_cert.key -out meteorpi_cert.pem
-```
-
-* WSGI Application
-
-Create a file `/home/ubuntu/meteorapplication.wsgi` as follows:
-
-````python
-activate_this = '/home/ubuntu/meteor-pi/virtual-env/bin/activate_this.py'
-execfile(activate_this, dict(__file__=activate_this))
-
-from meteorpi_fdb import MeteorDatabase
-from meteorpi_server import MeteorApp, admin_api, importer_api, query_api
-
-# Configure and create database and server objects
-db_path = 'localhost:/var/lib/firebird/2.5/data/meteorpi.fdb'
-file_store_path = '/home/ubuntu/meteor-pi/datadir/firebird_files'
-db = MeteorDatabase(db_path=db_path, file_store_path=file_store_path)
-meteor_app = MeteorApp(db=db)
-
-# Add routes
-admin_api.add_routes(meteor_app=meteor_app)
-importer_api.add_routes(meteor_app=meteor_app)
-query_api.add_routes(meteor_app=meteor_app)
-
-# Expose WSGI application as 'application'
-application = meteor_app.app
-````
-
-* Install website dependencies
-
-```bash
-cd ~/meteor-pi/src/cameraWebsite
-bower install
-```
-
-Edit `src/cameraWebsite/src/app/meteorpi-client.js` to set its base URL to `/api/` rather than `http://localhost:12345`. Ensure that the `src/cameraWebsite/src` is readable by whatever user is running the web server.
-
-* Restart the web server
-
-```bash
-a2ensite meteorpi.cambridgesciencecentre.org
-sudo apachectl restart
-```
-
+The script `src/cmdLineReports/listExportStatus.py` will list how many items are in the queue to be exported. Note
+that this will read zero until you run `exportData.py`. The first step the script performs is to search for new
+observations which have not yet been exported and add them to the queue.

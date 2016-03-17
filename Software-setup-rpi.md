@@ -1,10 +1,25 @@
 # Meteor Pi software setup (Raspberry Pi)
 
-This page lists the steps we follow to set up a Raspberry Pi 2 Model B to control a Meteor Pi camera. [Separately](Software-setup-pc), you can find the steps we follow to set up a desktop PC or laptop to take the place of the Raspberry Pi.
+This page lists the steps we follow to set up a Raspberry Pi 2 Model B to control a Meteor Pi camera.
+[Separately](Software-setup-pc), you can find the steps we follow to set up a desktop PC or laptop to take the place
+of the Raspberry Pi.
 
-The steps below including building a number of pieces of software from source, and although this is simply a case of pasting commands into a terminal, it can take 4-6 hours to complete.
+As described elsewhere on this Wiki, you may well want to set up the Meteor Pi software on a PC, even if you are using
+a Raspberry Pi to control your camera. To browse the data recorded by your camera, you will need to set up a web
+interface (described below). Given the limited CPU cycles available on a Raspberry Pi, you may find this runs very
+sluggishly if you use it while your camera is observing. The solution to this problem is to set your Raspberry Pi
+to export its observations to a PC (which also has the Meteor Pi software and web interface installed). For more
+information, see the [PC set-up instructions](Software-setup-pc).
 
-We start from the latest version of Raspbian (2015-11-21-raspbian-jessie), which is available as a 4GB SD card image. You can copy it onto an SD card as follows, being careful to replace `/dev/sdg` with the Linux device corresponding to your SD card (getting this wrong may corrupt your hard disk!). More information is available on the Raspberry Pi website.
+#### Getting started
+
+The steps below including building a number of pieces of software from source, and although this is simply a case of
+pasting commands into a terminal, it can take 4-6 hours to complete.
+
+We start from the latest version of Raspbian (2015-11-21-raspbian-jessie), which is available as a 4GB SD card image.
+You can copy it onto an SD card as follows, being careful to replace `/dev/sdg` with the Linux device corresponding to
+your SD card (getting this wrong may corrupt your hard disk!). More information is available on the Raspberry Pi
+website.
 
 ```bash
 wget http://downloads.raspberrypi.org/raspbian_latest -O 2015-11-21-raspbian-jessie.zip
