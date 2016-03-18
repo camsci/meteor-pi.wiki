@@ -123,6 +123,27 @@ cd ../meteorpi_server
 python setup.py install
 ```
 
+Note that once this is done, you need to run Meteor Pi scripts in your virtual
+environment. In most cases, they are already executable, and the first line
+tells your shell to use your virtual python environment. This means that you
+should run them like this:
+
+```bash
+./myPythonScript.py
+```
+
+and not like this:
+
+```bash
+python myPythonScript.py
+```
+
+unless you have run the activation script `virtual-env/bin/activate` beforehand. If that isn't possible, the following incantation also usually works:
+
+```bash
+/home/pi/meteor-pi/virtual-env/bin/python myPythonScript.py
+```
+
 #### Set up the MySQL database
 
 ```bash
@@ -214,20 +235,53 @@ a2ensite meteorpi-clean.local.conf
 service apache2 restart
 ```
 
+#### Configure your installation
 
-#### Set up a user account and export configuration
+You now need to provide some details about your Meteor Pi installation.
 
-There are two python scripts you should run at this stage.
+The file `/home/pi/meteor-pi/installation_info.py` contains a list of settings
+which describe your set up. It is important that you go through and set all of
+these. More information about these settings can be found
+[here](Software-configuration).
 
-The first is to create user logins for the camera web interface:
+If you plan to use this Meteor Pi installation to make observations, you **must** configure your
+installation's latitude and longitude, your installation's name and unique ID,
+the model of camera and lens that you are using. More details about this can be
+found on our [software configuration](Software-configuration) page.
+
+If you are only planning to use this installation as a repository, you can leave these settings unconfigured. You may
+still want to set your repository to export observations to an external server.
+
+#### Additional set up
+
+Once you have correctly configured your `installation-info.py` file, you may need to run a couple of scripts to propagate this into the database.
+
+1. Add your observatory's details to the database
+
+If you plan to make observations with this installation, you need to run the script
 
 ```bash
-python /home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateUser.py
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateObservatoryStatus.py
 ```
 
-You should leave the `roles` option as its default value of `user voter obstory_admin import` to give the account you
-create full administrative privileges. Run the script multiple times to create multiple logins. Note that you can
-create more account later through the web interface if required.
+You will be asked a series of questions allowing you to manually enter the latitude, longitude, lens name, etc. If these are correctly set in your `installation-info.py` file, you can simply press enter each time to accept the defaults.
 
-If you plan to have an external camera upload its observations automatically to this server, you will need to create
-an account for it to use to do this, and ensure the role `import` is set.
+2. Set up a web interface user account
+
+You will probably want to create user logins for the observatory's web interface:
+
+```bash
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateUser.py
+```
+
+You should leave the `roles` option as its default value of `user voter obstory_admin import` to give the account you create full administrative privileges. Run the script multiple times to create multiple logins. Note that you can create more account later through the web interface if required.
+
+3. Configure your observatory to upload its data to an external server
+
+If you want this system to export observations to an external server, you need to have added your log in details to the remote server to the file `installation_info.py` (see our [software configuration](Software-configuration) page). Then, run the script:
+
+```bash
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/defaultExports.py
+```
+
+This will configure your camera to upload all events and images to the remote server. If you don't run this, the installation will not upload its data to any external location.

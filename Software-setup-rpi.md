@@ -193,6 +193,12 @@ wget http://broiler.astrometry.net/~dstn/4100/index-4119.fits
 
 #### Create a virtual python environment to run the camera control scripts in
 
+A large fraction of the Meteor Pi control software is written in Python, and it
+depends on a number of software libraries which may not be available in your
+package manager. For this reason we strongly recommend that you set up a
+virtual python environment to install these packages in. This is quite easy to
+do:
+
 ```bash
 cd /home/pi/meteor-pi/
 virtualenv virtual-env
@@ -210,6 +216,27 @@ cd ../meteorpi_db
 python setup.py install
 cd ../meteorpi_server
 python setup.py install
+```
+
+Note that once this is done, you need to run Meteor Pi scripts in your virtual
+environment. In most cases, they are already executable, and the first line
+tells your shell to use your virtual python environment. This means that you
+should run them like this:
+
+```bash
+./myPythonScript.py
+```
+
+and not like this:
+
+```bash
+python myPythonScript.py
+```
+
+unless you have run the activation script `virtual-env/bin/activate` beforehand. If that isn't possible, the following incantation also usually works:
+
+```bash
+/home/pi/meteor-pi/virtual-env/bin/python myPythonScript.py
 ```
 
 #### Set up the MySQL database
@@ -334,39 +361,57 @@ Edit the file `/etc/rc.local`. Insert the following lines before `exit 0`:
 /home/pi/meteor-pi/src/observatoryControl/observe.sh &
 ```
 
-#### Run the automatic deployment tool (optional)
-
-The following steps are automated by the Python script `meteor-pi/src/cmdLineAdmin/deployPi.py`. If you are confident you understand what this script does, feel free to use it to save time. Otherwise you should follow the steps below, which do the same steps manually.
-
 #### Configure your installation
 
-Edit the file `/home/pi/meteor-pi/installation_info.py`. You should enter the longitude, latitude and a name to use for your camera installation.
+You now need to provide some details about your Meteor Pi installation. If you
+produce multiple SD cards for multiple cameras, you will need to configure each
+one separately.
 
-Note that every camera MUST have a unique observatory ID. Identifiers for camera installations MUST NOT CONTAIN SPACES OR ACCENTED CHARACTERS, and MUST BE UNIQUE ACROSS ALL METEOR PI SYSTEMS. If you plan to upload your observations to the official Meteor Pi repositories, please ask if to issue you a unique observatory ID.
+The file `/home/pi/meteor-pi/installation_info.py` contains a list of settings
+which describe your set up. It is important that you go through and set all of
+these. More information about these settings can be found
+[here](Software-configuration).
 
-Additionally, each observatory has a name. This is a short string which identifies the observatory in a human-readable way. We usually use the name of the town the observatory is in, e.g. `Bury-St-Edmunds` or `Cambridge`. If we have several observatories in the same town, we use `Cambridge-East` or `Cambridge-South` or `Cambridge-South-2`. Observatory names should also ideally be unique to each camera. However, name clashes can be rectified later.
+In particular, the settings that you **must** configure are: your
+installation's latitude and longitude, your installation's name and unique ID,
+the model of camera and lens that you are using. More details about this can be
+found on our [software configuration](Software-configuration) page.
 
-The latitude and longitude you enter should be accurate to within 100 metres or so, but may be publicly visible if you upload observations to public servers. Individuals may wish to choose the coordinates of a road junction or park close to their home to avoid disclosing exactly where they live.
+#### Additional set up
 
-#### Set up a user account and export configuration
+Once you have correctly configured your `installation-info.py` file, you need to run a couple of scripts to propagate this into the database.
 
-There are two python scripts you should run at this stage.
+This process is automated by the Python script `meteor-pi/src/cmdLineAdmin/deployPi.py`, which is what we use to do this quickly. However, we recommend that you read the source code of this script carefully before running it. If you don't understand what this script does, it's much safer to do things manually be following the steps below.
 
-The first is to create user logins for the camera web interface:
+1. Add your observatory's details to the database
+
+You need to run the script
 
 ```bash
-python /home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateUser.py
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateObservatoryStatus.py
+```
+
+You will be asked a series of questions allowing you to manually enter the latitude, longitude, lens name, etc. If these are correctly set in your `installation-info.py` file, you can simply press enter each time to accept the defaults.
+
+2. Set up a web interface user account
+
+You need to create user logins for the observatory's web interface:
+
+```bash
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/updateUser.py
 ```
 
 You should leave the `roles` option as its default value of `user voter obstory_admin import` to give the account you create full administrative privileges. Run the script multiple times to create multiple logins. Note that you can create more account later through the web interface if required.
 
-The second task is to configure your camera to upload its data to an external server, if required. Before you do this, you need to have added your log in details to the remote server to the file `installation_info.py` (see the previous step):
+3. Configure your observatory to upload its data to an external server (optional)
+
+If this is required, you need to have added your log in details to the remote server to the file `installation_info.py` (see our [software configuration](Software-configuration) page). Then, run the script:
 
 ```bash
-python /home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/defaultExports.py
+/home/dcf21/camsci/meteor-pi/src/cmdLineAdmin/defaultExports.py
 ```
 
-This will configure your camera to upload all events and images to the remote server. If you don't run this, the camera will simply not upload its data to any external location.
+This will configure your camera to upload all events and images to the remote server. If you don't run this, the installation will not upload its data to any external location.
 
 ### Optional step: adding a hard disk to the setup
 
