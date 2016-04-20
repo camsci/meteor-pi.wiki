@@ -22,6 +22,8 @@ Camera software setup
 
 * [Software configuration](Software-configuration)
 
+* [Lens calibration](Lens-calibration)
+
 * [Setting up an observation repository](Repository-setup)
 
 Structure of the Meteor Pi software

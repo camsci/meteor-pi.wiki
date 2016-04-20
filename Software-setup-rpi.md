@@ -16,10 +16,14 @@ information, see the [PC set-up instructions](Software-setup-pc).
 The steps below including building a number of pieces of software from source, and although this is simply a case of
 pasting commands into a terminal, it can take 4-6 hours to complete.
 
-We start from the latest version of Raspbian (2015-11-21-raspbian-jessie), which is available as a 4GB SD card image.
-You can copy it onto an SD card as follows, being careful to replace `/dev/sdg` with the Linux device corresponding to
-your SD card (getting this wrong may corrupt your hard disk!). More information is available on the Raspberry Pi
-website.
+We start from the latest version of Raspbian, which is available as a 4GB SD
+card image.  You can copy it onto an SD card as follows, being careful to
+replace `/dev/sdg` with the Linux device corresponding to your SD card (getting
+this wrong may corrupt your hard disk!). More information is available on the
+Raspberry Pi website.
+
+For example, to download the 2015 November release of Raspbian (the latest one
+we've tested), you would type:
 
 ```bash
 wget http://downloads.raspberrypi.org/raspbian_latest -O 2015-11-21-raspbian-jessie.zip
@@ -265,9 +269,11 @@ sudo npm install less -g
 sudo npm install uglifyjs -g
 cd /home/pi/meteor-pi/src/observatoryWebsite
 bower install
+cd build
+python build.py
 ```
 
-#### Set up web control interface for observatory
+#### Set up the web interface
 
 ```bash
 sudo su
@@ -304,7 +310,13 @@ Install the following file as `/etc/apache2/sites-available/meteorpi-clean.local
 </VirtualHost>
 ```
 
-Create an https key pair for the web interface:
+### Create an HTTPS certificate
+
+We require that the web interface be accessed over secure HTTP rather than normal HTTP. This is good practice, because you'll set up usernames and passwords which will be used to log into the web interface and import observations and/or change settings. It would be a bad idea to transmit these credentials over an unencrypted connection.
+
+However, secure HTTP requires a certificate, and buying one of these costs money that you probably don't want to (or need to) spend. HTTPS certificates normally serve two purposes: to encrypt web traffic, and to verify that a site is run by the organisation it claims to be run by. The reason certificates cost money is because issuing them involves doing background checks, so that if you claim to be running a site for ABC Bank, you actually are acting on behalf of that bank.
+
+We're not worried about verifying who we are: we just want to encrypt our network traffic. This being so, you can create your own https key pair for the web interface as follows:
 
 ```bash
 sudo pi
@@ -312,7 +324,13 @@ cd /home/pi/meteor-pi/www
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout meteorpi_cert.key -out meteorpi_cert.pem
 ```
 
-Enable the website:
+You'll be asked a series of questions such as your two-letter country code and organisation name. These aren't terribly important and you can make up whatever answers you like.
+
+When you point a web browser at the web interface, you should expect to receive a dire warning that the site uses a certificate that isn't trusted. This alarm is a valid: you created the certificate yourself, and it's not created by some trustworthy organisation who did background checks to make sure you are who you say you are. If this was your bank website, you wouldn't want to proceed any further, because you wouldn't know who was running that website.
+
+However, since this isn't your bank, you can proceed past this warning. Usually, filed under "Advanced options" there's a button to add a security exception and allow the browser to accept your dodgy home-made certificate.
+
+### Enable the website
 
 ```bash
 sudo su
