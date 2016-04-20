@@ -267,6 +267,12 @@ sudo npm install npm -g
 sudo npm install bower -g
 sudo npm install less -g
 sudo npm install uglifyjs -g
+```
+
+Now you need to you back to your Meteor Pi installation and run bower to install lots of Javascript libraries
+we depend on:
+
+```
 cd /home/pi/meteor-pi/src/observatoryWebsite
 bower install
 cd build
